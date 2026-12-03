@@ -1,27 +1,47 @@
 ---
 import { getCollection } from 'astro:content';
-import { getPublications } from '../lib/pubs';
+import { getPublications, getMemberPublications } from '../lib/pubs';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
 const pubs = await getPublications();
 const years = [...new Set(pubs.map((p) => p.year))];
+const people = await getCollection('people');
+const memberPubs = await getMemberPublications();
+const members = [...new Set(memberPubs.map((p) => p.member!))]
+  .map((id) => people.find((p) => p.id === id))
+  .filter((p) => p !== undefined)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Publications" description="Publications of the Learning Circuits Lab and its members.">
   <section class="section">
     <div class="container narrow">
       <span class="eyebrow">Publications</span>
       <h1>Publications</h1>
-      <p class="lead">Papers from the lab and earlier work by its members. * Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
+      <p class="lead">Papers from the lab and from Hernando's earlier work, followed by earlier work by other lab members. * Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
       {years.map((y) => (
         <section class="year">
           <h2>{y}</h2>
           {pubs.filter((p) => p.year === y).map((p) => <PubItem pub={p} />)}
         </section>
       ))}
+      {members.length > 0 && (
+        <section class="year members">
+          <h2>Earlier work by lab members</h2>
+          {members.map((m) => (
+            <div class="member">
+              <h3><a href={`/people/${m.id}/`}>{m.data.name}</a></h3>
+              {memberPubs.filter((p) => p.member === m.id).map((p) => <PubItem pub={p} />)}
+            </div>
+          ))}
+        </section>
+      )}
     </div>
   </section>
 </Base>
 <style>
   .year { margin-top: 40px; }
   .year h2 { font-size: 1.5rem; color: var(--accent-ink); border-bottom: 2px solid var(--accent); padding-bottom: .2em; display: inline-block; }
+  .members { margin-top: 72px; }
+  .member h3 { margin: 28px 0 0; font-size: 1.2rem; }
+  .member h3 a { color: var(--text); text-decoration: none; }
 </style>

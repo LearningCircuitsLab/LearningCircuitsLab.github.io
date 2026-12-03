@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import { getPublications } from '../lib/pubs';
+import { marked } from '../lib/inline';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
 import PersonCard from '../components/PersonCard.astro';
 
-const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const research = (await getCollection('research', (r) => !r.data.past)).sort((a, b) => a.data.order - b.data.order);
 const pubs = await getPublications();
 const featured = pubs.find((p) => p.featured);
 const recent = pubs.slice(0, 4);
@@ -13,17 +14,21 @@ const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.
 const people = (await getCollection('people', (p) => !p.data.alumni)).sort((a, b) => a.data.order - b.data.order);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
-const approaches = [
-  'Automated home-cage training',
-  'Auditory and visual decision tasks',
-  'Innate orienting and escape',
-  'Circuit-specific viral tools',
-  'Chemogenetics and optogenetics',
-  'Fibre photometry',
-  'Neuropixels electrophysiology',
-  'Video tracking and behavioural segmentation',
-  'Computational modelling',
-  'Single-cell transcriptomics',
+// Method icons for the Approaches composition (files in public/images/icons/)
+const methods = [
+  { icon: 'training-village', label: 'Training Village' },
+  { icon: 'wireless-opto', label: 'Wireless optogenetics' },
+  { icon: 'fiber-photometry', label: 'Fibre photometry' },
+  { icon: 'latent', label: 'Multi-fibre photometry' },
+  { icon: 'ephys-probe', label: 'Neuropixels' },
+  { icon: 'dreadds', label: 'Chemogenetics' },
+  { icon: 'transsynaptic', label: 'Viral circuit tracing' },
+  { icon: 'trap', label: 'Activity tagging' },
+  { icon: 'tissue-clearing', label: 'Whole-brain imaging' },
+  { icon: 'scrnaseq', label: 'Single-cell transcriptomics' },
+  { icon: 'fendo', label: 'Behavioural analysis' },
+  { icon: 'glm-hmm', label: 'Latent-state models' },
+  { icon: 'psychometric', label: 'Population dynamics' },
 ];
 ---
 <Base>
@@ -32,11 +37,12 @@ const approaches = [
     <div class="container hero-grid">
       <div class="hero-text">
         <span class="eyebrow">Learning Circuits Lab · IDIBAPS, Barcelona</span>
-        <h1>How does learning <span class="hl">recruit</span> the brain's ancient circuits?</h1>
+        <h1>How do <span class="hl">learned</span> behaviours take control of <span class="hl2">innate</span> ones?</h1>
         <p class="lead">
-          We study how the basal ganglia turn experience into behaviour, and how they work through
-          evolutionarily older circuits of the midbrain. We combine automated behaviour, circuit
-          tools, neural recordings and models in mice, and link them to human disease.
+          Some behaviours come built in, like turning towards a sound or fleeing a threat. Others are
+          learned. We study how the basal ganglia turn experience into action by working through the
+          midbrain circuits that control innate behaviour, combining automated training, circuit tools,
+          neural recordings and models in mice, and linking them to human disease.
         </p>
         <div class="cta">
           <a class="btn" href="/research/">Explore our research</a>
@@ -44,7 +50,7 @@ const approaches = [
         </div>
       </div>
       <figure class="hero-figure figure-light">
-        <img src="/images/research/acquired-vs-innate.webp" alt="A mouse hears a low tone and turns right: circuits for acquired behaviours in the tail of the striatum act on circuits for innate behaviours in the inferior and superior colliculus" width="1400" height="917" fetchpriority="high" />
+        <img src="/images/research/bg-circuit-question.webp" alt="Drawing of a mouse head with the brain and basal ganglia exposed, with gears and arrows linking what the mouse senses to what it does" width="1546" height="1012" fetchpriority="high" />
       </figure>
     </div>
   </section>
@@ -83,7 +89,7 @@ const approaches = [
         </div>
         <a class="more" href="/research/">All research lines</a>
       </div>
-      <div class="grid cols-3">
+      <div class="grid cols-4">
         {research.map((r) => (
           <a class="card reveal" href={`/research/${r.id}/`}>
             {r.data.image && (
@@ -108,16 +114,48 @@ const approaches = [
       <div>
         <span class="eyebrow">Approaches</span>
         <h2>From behaviour to circuits, and back</h2>
-        <p class="lead">Mice train themselves around the clock in our open <a href="/research/automated-behaviour/">Training Village</a>. We then ask which pathways are needed, what they encode, and how this changes with learning.</p>
+        <p class="lead">Mice train themselves around the clock in our open <a href="/research/automated-behaviour/">Training Village</a>. We then ask which pathways are needed, what they encode and how this changes with learning, from single cells to behavioural strategies.</p>
       </div>
-      <ul class="tags">
-        {approaches.map((a) => <li class="tag">{a}</li>)}
+      <ul class="methods" aria-label="Methods we use">
+        {methods.map((m, i) => (
+          <li style={`--i:${i}`}>
+            <span class="tile"><img src={`/images/icons/${m.icon}.webp`} alt="" loading="lazy" /></span>
+            <span class="mlabel">{m.label}</span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <!-- Papers + news -->
+  <!-- Community -->
   <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Where we work</span>
+          <h2>Part of a bigger community</h2>
+        </div>
+      </div>
+      <div class="community">
+        <a class="ccard reveal" href="https://www.braincircuitsbehavior.org/">
+          <span class="ctag">Our home at IDIBAPS</span>
+          <h3>Brain Circuits and Behavior Lab</h3>
+          <p>We share space, equipment, lab meetings and software tutorials with the groups of <strong>Jaime de la Rocha</strong> and <strong>Albert Compte</strong>, bringing together theory and experiments on cortical and subcortical circuits.</p>
+          <span class="more">braincircuitsbehavior.org</span>
+        </a>
+        <a class="ccard reveal" href="https://barccsyn.org/">
+          <img class="only-light clogo" src="/images/brand/barccsyn-white.webp" alt="BARCCSYN" width="600" height="243" loading="lazy" />
+          <img class="only-dark clogo" src="/images/brand/barccsyn-black.webp" alt="BARCCSYN" width="600" height="243" loading="lazy" />
+          <h3>BARCCSYN</h3>
+          <p>The Barcelona Computational, Cognitive and Systems Neuroscience community: a monthly webinar, a weekly journal club, an annual retreat and a city-wide conference, which we help organise.</p>
+          <span class="more">barccsyn.org</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Papers + news -->
+  <section class="section alt">
     <div class="container two-col">
       <div class="reveal">
         <div class="section-head">
@@ -135,7 +173,7 @@ const approaches = [
           {news.map((n) => (
             <li>
               <time datetime={n.date.toISOString()}>{fmt(n.date)}</time>
-              <span>{n.link ? <a href={n.link}>{n.title}</a> : n.title}</span>
+              <span set:html={marked(n.title)} />
             </li>
           ))}
         </ol>
@@ -144,7 +182,7 @@ const approaches = [
   </section>
 
   <!-- People -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <div class="section-head reveal">
         <div>
@@ -169,7 +207,7 @@ const approaches = [
     <div class="container join-inner reveal">
       <div>
         <h2>Want to work on brain circuits and behaviour in Barcelona?</h2>
-        <p>We welcome PhD students, postdocs and master's students with backgrounds in biology, physics, engineering or computation.</p>
+        <p>We welcome PhD students, postdocs and master's students with backgrounds in biology, physics, engineering or computation, in one of Barcelona's most collaborative systems neuroscience environments.</p>
       </div>
       <a class="btn" href="/join/">See open positions</a>
     </div>
@@ -183,17 +221,39 @@ const approaches = [
   @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } .hero { padding: 88px 0 96px; } }
   .hero h1 { margin-bottom: .4em; }
   .hl { color: var(--accent-ink); font-style: italic; }
+  .hl2 { color: var(--warm); font-style: italic; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .hero-figure { margin: 0; background: #fff; border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+  .hero-figure { margin: 0; border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
 
   .feature { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1.1fr; } }
   .feature-media video { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; aspect-ratio: 4 / 3; object-fit: cover; }
   .cite { font-weight: 600; }
 
-  .approaches { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; }
-  @media (min-width: 900px) { .approaches { grid-template-columns: 1fr 1fr; } }
-  .approaches .tag { font-size: .95rem; padding: .45em 1em; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+  .approaches { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .approaches { grid-template-columns: 1fr 1.15fr; } }
+  /* Method icons: a loose honeycomb of round tiles that drift gently */
+  .methods { list-style: none; margin: 0; padding: 0 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 10px; }
+  @media (min-width: 560px) { .methods { grid-template-columns: repeat(5, 1fr); } }
+  .methods li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .methods li:nth-child(even) { transform: translateY(38px); }
+  .tile { width: clamp(64px, 15vw, 96px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line);
+    animation: drift 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.9s); }
+  .tile img { width: 68%; height: 68%; object-fit: contain; }
+  .mlabel { font-size: .74rem; line-height: 1.25; color: var(--muted); font-weight: 500; max-width: 11ch; }
+  @keyframes drift { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .tile { animation: none; } }
+
+  .cols-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .community { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .community { grid-template-columns: 1fr 1fr; } }
+  .ccard { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: transform .2s ease; }
+  .ccard:hover { transform: translateY(-3px); color: var(--text); }
+  .ccard h3 { margin: 0; font-size: 1.5rem; }
+  .ccard p { margin: 0; color: var(--muted); }
+  .ccard .more { margin-top: auto; padding-top: 10px; color: var(--accent-ink); }
+  .ctag { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--warm); }
+  .clogo { align-self: flex-start; height: 64px; width: auto; border-radius: 6px; margin-bottom: 6px; }
 
   .two-col { display: grid; gap: 48px; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .two-col { grid-template-columns: 1.2fr 1fr; } }
@@ -212,11 +272,10 @@ const approaches = [
   .you .name { font-family: var(--font-serif); font-weight: 600; color: var(--text); }
   .you .role { color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
 
-  .join-band { background: var(--accent-ink); color: #fff; padding: 56px 0; }
+  .join-band { background: var(--band); color: #fff; padding: 56px 0; }
   .join-inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
   .join-band h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .3em; }
   .join-band p { margin: 0; opacity: .9; max-width: 40rem; }
-  .join-band .btn { background: #fff; color: var(--accent-ink); }
-  .join-band .btn:hover { background: var(--accent-soft); }
-  @media (prefers-color-scheme: dark) { .join-band { background: #0d3b38; } }
+  .join-band .btn { background: #fff; color: #00756f; }
+  .join-band .btn:hover { background: #e3f4f2; color: #00756f; }
 </style>

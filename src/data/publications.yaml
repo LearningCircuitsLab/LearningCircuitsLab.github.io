@@ -74,3 +74,61 @@
   journal: "PNAS"
   year: 2017
   doi: "10.1073/pnas.1610602114"
+
+# Earlier work by lab members ("member" = their file name in src/content/people/)
+- id: dong-depth-2025
+  title: "Characterization of depth perception information inferred from neuronal activity in primary visual cortex"
+  authors: "Dong N, Tan Y, Wang Y, Chen Y, Xu H"
+  journal: "PLoS One"
+  year: 2025
+  doi: "10.1371/journal.pone.0329788"
+  member: nuo-dong
+- id: crespo-prosocial-2026
+  title: "Dissociating neural circuits of social and prosocial reward in rat helping behavior"
+  authors: "Ruzal K, Trachtenberg E, Kantor B, Flumin H, Roemer A, Crespo A, Kohl J, Ben-Ami Bartal I"
+  journal: "iScience"
+  year: 2026
+  doi: "10.1016/j.isci.2026.114694"
+  member: andres-crespo
+- id: crespo-icam-2026
+  title: "ICAM-1 targeting of nanocarriers in a human blood-brain-barrier-on-a-chip complements in vivo brain delivery observations"
+  authors: "Vigo M, Palma-Florez S, Grimalt-Mirada R, Placci M, Crespo A, Giannotti MI, Lagunas A, Mir M, Samitier J, Muro S"
+  journal: "Journal of Drug Targeting"
+  year: 2026
+  doi: "10.1080/1061186x.2025.2600101"
+  member: andres-crespo
+- id: crespo-bbb-alzheimer-2025
+  title: "Attenuation of blood-brain barrier dysfunction by functionalized gold nanoparticles against amyloid-β peptide in an Alzheimer's disease-on-a-chip model"
+  authors: "Arellano A, Palma-Florez S, Cabrera P, Cortés-Adasme E, Bolaños K, …, Crespo A, …, Samitier J, Lagunas A, Mir M, Hassan N"
+  journal: "Materials Today Bio"
+  year: 2025
+  doi: "10.1016/j.mtbio.2025.102453"
+  member: andres-crespo
+- id: crespo-oral-microbiome-2025
+  title: "Oral microbiome-derived proteins in brain extracellular vesicles circulate and tie to specific dysbiotic and neuropathological profiles in age-related dementias"
+  authors: "Mulet M, Sánchez Milán JA, Lorca C, …, Lagunas A, Mir M, Crespo A, Samitier J, Gallart-Palau X, Serra A"
+  journal: "Molecular & Cellular Proteomics"
+  year: 2025
+  doi: "10.1016/j.mcpro.2025.101464"
+  member: andres-crespo
+- id: crespo-olfactory-regeneration-2022
+  title: "Rapid presynaptic maturation in naturally regenerating axons of the adult mouse olfactory nerve"
+  authors: "Browne LP, Crespo A, Grubb MS"
+  journal: "Cell Reports"
+  year: 2022
+  doi: "10.1016/j.celrep.2022.111750"
+  member: andres-crespo
+- id: crespo-dopaminergic-plasticity-2022
+  title: "Brief sensory deprivation triggers plasticity of dopamine-synthesising enzyme expression in genetically labelled olfactory bulb dopaminergic neurons"
+  authors: "Byrne DJ, Lipovsek M, Crespo A, Grubb MS"
+  journal: "European Journal of Neuroscience"
+  year: 2022
+  doi: "10.1111/ejn.15684"
+  member: andres-crespo
+- id: crespo-olfactory-plasticity-2021
+  title: "Brief sensory deprivation triggers cell type-specific structural and functional plasticity in olfactory bulb neurons"
+  authors: "Galliano E, Hahn C, Browne LP, R Villamayor P, Tufo C, Crespo A, Grubb MS"
+  journal: "Journal of Neuroscience"
+  year: 2021
+  doi: "10.1523/JNEUROSCI.1606-20.2020"
+  member: andres-crespo

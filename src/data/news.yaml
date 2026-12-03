@@ -1,27 +1,63 @@
-# Lab news, newest first. Dates can be YYYY-MM-DD; only month and year are shown.
+# Lab news. Dates can be YYYY-MM-DD; only month and year are shown, grouped by year.
+# "title" accepts inline Markdown: [text](url), *italic*, **bold**. "link" (optional) makes the whole item clickable on the home page.
+# "tag" (optional): Paper, People, Event, Talk, Poster, Lab.
 - id: rl26
   date: 2026-11-01
-  title: "New research line with Marianna Spatola: sleep and learning in autoimmune encephalitis."
+  tag: Lab
+  title: "New research line with [Marianna Spatola](https://www.clinicbarcelona.org/en/professionals/marianna-spatola)'s group at IDIBAPS: [sleep and learning in autoimmune encephalitis](/research/sleep-learning-autoimmune-encephalitis/)."
   link: "/research/sleep-learning-autoimmune-encephalitis/"
 - id: training-village
   date: 2026-09-01
-  title: "The Training Village, our open platform for automated rodent training with the de la Rocha lab, is out in eLife."
+  tag: Paper
+  title: "The [Training Village](https://doi.org/10.7554/eLife.111110.1), our open platform for automated rodent training developed with [Jaime de la Rocha](https://www.clinicbarcelona.org/en/professionals/jaime-de-la-rocha) and the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/), is out in *eLife*."
   link: "https://doi.org/10.7554/eLife.111110.1"
-- id: fens-2026
-  date: 2026-07-04
-  title: "Nuo presents “Nigro-collicular pathways for appetitive and threat responses” at the FENS Forum in Barcelona. Hernando organises the FENS satellite “From Neural Circuits to Choices”."
+- id: fens-poster-2026
+  date: 2026-07-06
+  tag: Poster
+  title: "Nuo presents “Nigro-collicular pathways for appetitive and threat responses” at the FENS Forum 2026 in Barcelona, with Andrés and Hernando."
+- id: fens-satellite-2026
+  date: 2026-07-05
+  tag: Event
+  title: "Hernando, Albert Compte and Jaime de la Rocha organise the BARCCSYN FENS satellite meeting [*From neural circuits to choices: multi-scale dynamics in decision making*](https://barccsyn.org/meetings/satellite) at IDIBAPS."
+  link: "https://barccsyn.org/meetings/satellite"
+- id: barccsyn-2026
+  date: 2026-05-28
+  tag: Event
+  title: "Hernando co-organises [BARCCSYN 2026](https://www.crm.cat/barccsyn_2026/), the 14th Barcelona Computational, Cognitive and Systems Neuroscience meeting."
+  link: "https://www.crm.cat/barccsyn_2026/"
+- id: senc-2026
+  date: 2026-01-15
+  tag: People
+  title: "Hernando becomes a Young Ambassador of the Spanish Society of Neuroscience (SENC)."
 - id: nature-2025
   date: 2025-06-01
-  title: "Our paper on dopaminergic action prediction errors is published in Nature."
+  tag: Paper
+  title: "Our paper on dopaminergic action prediction errors is published in *Nature*."
   link: "https://doi.org/10.1038/s41586-025-09008-9"
 - id: nuo
   date: 2025-05-08
-  title: "Nuo Dong joins the lab as a PhD student."
+  tag: People
+  title: "[Nuo Dong](/people/nuo-dong/) joins the lab as a PhD student."
   link: "/people/nuo-dong/"
+- id: neucome-2025
+  date: 2025-04-03
+  tag: Talk
+  title: "Hernando gives an invited lecture, “Dopamine predicts action”, at the NeuCoME seminar series in Barcelona."
 - id: andres
   date: 2025-03-01
-  title: "Andrés Crespo Vieira joins as lab manager."
+  tag: People
+  title: "[Andrés Crespo Vieira](/people/andres-crespo/) joins as lab manager."
   link: "/people/andres-crespo/"
+- id: eloi
+  date: 2025-01-15
+  tag: People
+  title: "Eloi Jacomet Cecilia starts an undergraduate thesis in the lab."
+- id: barccsyn-2024
+  date: 2024-05-30
+  tag: Talk
+  title: "Selected talk at [BARCCSYN 2024](https://www.crm.cat/barccsyn-2024): “Action prediction error: a value-free dopaminergic teaching signal that drives stable learning”."
+  link: "https://www.crm.cat/barccsyn-2024"
 - id: start
   date: 2024-04-01
-  title: "The Learning Circuits Lab opens at IDIBAPS, within the Brain Circuits and Behavior Lab."
+  tag: Lab
+  title: "The Learning Circuits Lab opens at IDIBAPS, within the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/)."

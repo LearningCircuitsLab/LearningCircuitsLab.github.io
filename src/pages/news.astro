@@ -1,29 +1,45 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { marked } from '../lib/inline';
 const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.date - +a.date);
-const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const years = [...new Set(news.map((n) => n.date.getFullYear()))];
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long' });
 ---
-<Base title="News" description="News from the Learning Circuits Lab.">
+<Base title="News" description="News from the Learning Circuits Lab: papers, people, talks and events.">
   <section class="section">
     <div class="container narrow">
       <span class="eyebrow">News</span>
       <h1>What's new</h1>
-      <ol class="timeline">
-        {news.map((n) => (
-          <li>
-            <time datetime={n.date.toISOString()}>{fmt(n.date)}</time>
-            <p>{n.link ? <a href={n.link}>{n.title}</a> : n.title}</p>
-          </li>
-        ))}
-      </ol>
+      <p class="lead">Papers, people, talks and the events we organise with the <a href="https://barccsyn.org/">BARCCSYN</a> community.</p>
+      <nav class="years" aria-label="Jump to year">{years.map((y) => <a href={`#y${y}`}>{y}</a>)}</nav>
+      {years.map((y) => (
+        <section class="year" id={`y${y}`}>
+          <h2>{y}</h2>
+          <ol class="timeline">
+            {news.filter((n) => n.date.getFullYear() === y).map((n) => (
+              <li>
+                <div class="meta"><time datetime={n.date.toISOString()}>{fmt(n.date)}</time>{n.tag && <span class="ntag">{n.tag}</span>}</div>
+                <p set:html={marked(n.title)} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   </section>
 </Base>
 <style>
-  .timeline { list-style: none; margin: 40px 0 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 32px 12px; }
+  .years { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .years a { padding: .3em .9em; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+  .years a:hover { background: var(--accent-soft); }
+  .year { margin-top: 48px; scroll-margin-top: 90px; }
+  .year h2 { font-size: 1.6rem; color: var(--accent-ink); margin-bottom: 20px; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 28px 12px; }
   .timeline li::before { content: ""; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .meta { display: flex; align-items: center; gap: 10px; }
   time { color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
+  .ntag { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: .1em .5em; border-radius: 4px; }
   .timeline p { margin: .2em 0 0; font-size: 1.05rem; }
 </style>

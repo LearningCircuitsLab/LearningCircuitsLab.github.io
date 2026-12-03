@@ -32,7 +32,10 @@ const research = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     order: z.number(),
-    status: z.string().optional(), // e.g. "New line"
+    status: z.string().optional(), // small coral badge, e.g. "Funded" (leave out for none)
+    past: z.boolean().default(false), // true = listed under "Past research"
+    funding: z.string().optional(), // funding banner shown on the page (Markdown links allowed)
+    fundingLogo: z.string().optional(), // logo for the banner, in public/images/brand/
     keywords: z.array(z.string()).default([]),
     people: z.array(z.string()).default([]),
     collaborators: z.array(z.string()).default([]),
@@ -54,6 +57,7 @@ const publications = defineCollection({
     summary: z.string().optional(),
     lab: z.boolean().default(false), // work done in the lab (vs. earlier work)
     featured: z.boolean().default(false),
+    member: z.string().optional(), // earlier work by a lab member (their people/ file name)
   }),
 });
 
@@ -63,6 +67,7 @@ const news = defineCollection({
     date: z.coerce.date(),
     title: z.string(),
     link: z.string().optional(),
+    tag: z.string().optional(), // e.g. Paper, People, Event, Talk
   }),
 });
 

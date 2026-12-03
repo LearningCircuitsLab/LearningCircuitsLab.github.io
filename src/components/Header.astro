@@ -3,6 +3,7 @@ const links = [
   { href: '/research/', label: 'Research' },
   { href: '/people/', label: 'People' },
   { href: '/publications/', label: 'Publications' },
+  { href: '/resources/', label: 'Resources' },
   { href: '/news/', label: 'News' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -12,13 +13,20 @@ const isActive = (href: string) => path.startsWith(href);
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">
-      <img src="/images/brand/logo.webp" alt="" width="44" height="44" />
+      <img class="only-light" src="/images/brand/logo-light.svg" alt="" width="60" height="44" />
+      <img class="only-dark" src="/images/brand/logo-dark.svg" alt="" width="60" height="44" />
       <span>Learning Circuits <em>Lab</em></span>
     </a>
+    <div class="tools">
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light or dark mode">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+    </button>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menu</span>
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
+    </div>
     <nav id="site-nav" aria-label="Main">
       <ul>
         {links.map((l) => (
@@ -31,6 +39,16 @@ const isActive = (href: string) => path.startsWith(href);
 </header>
 
 <script>
+  // Theme toggle: flips between light and dark and remembers the choice.
+  const themeBtn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  themeBtn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
   const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
   btn?.addEventListener('click', () => {
@@ -49,16 +67,27 @@ const isActive = (href: string) => path.startsWith(href);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; }
-  .brand img { width: 44px; height: 44px; object-fit: contain; }
+  .brand img { width: 60px; height: 44px; object-fit: contain; }
+  .tools { display: flex; align-items: center; gap: 4px; order: 3; }
+  .theme-toggle { background: none; border: 1px solid var(--line); color: var(--text); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; margin-left: 8px; }
+  .theme-toggle:hover { background: var(--accent-soft); color: var(--accent-ink); }
+  .theme-toggle .sun { display: none; }
+  :global(:root[data-theme="dark"]) .theme-toggle .sun { display: block; }
+  :global(:root[data-theme="dark"]) .theme-toggle .moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .theme-toggle .sun { display: block; }
+    :global(:root:not([data-theme="light"])) .theme-toggle .moon { display: none; }
+  }
+  nav { margin-left: auto; }
   .brand em { font-style: normal; color: var(--accent-ink); }
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
-  nav a:not(.btn) { display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; font-size: .97rem; }
+  nav a:not(.btn) { display: block; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; font-size: .97rem; }
   nav a:not(.btn):hover { background: var(--accent-soft); color: var(--accent-ink); }
   nav a[aria-current='page']:not(.btn) { color: var(--accent-ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
   .join { margin-left: 8px; padding: .5em 1.1em; font-size: .95rem; }
   .menu-toggle { display: none; background: none; border: 0; color: var(--text); padding: 8px; cursor: pointer; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .menu-toggle { display: block; }
     nav { position: absolute; top: 68px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
     nav.open { display: block; }

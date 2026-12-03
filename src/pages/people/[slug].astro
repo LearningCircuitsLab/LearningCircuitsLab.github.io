@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PubItem from '../../components/PubItem.astro';
+import { getMemberPublications } from '../../lib/pubs';
 export async function getStaticPaths() {
   const people = await getCollection('people');
   return people.map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
@@ -9,6 +11,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const research = (await getCollection('research')).filter((r) => r.data.people.includes(entry.id)).sort((a, b) => a.data.order - b.data.order);
+const pubs = await getMemberPublications(entry.id);
 const links = [
   d.email && { href: `mailto:${d.email}`, label: d.email },
   d.website && { href: d.website, label: 'Personal website' },
@@ -22,7 +25,7 @@ const links = [
   <section class="section">
     <div class="container profile">
       <aside>
-        <img src={d.photo ? `/images/people/${d.photo}` : '/images/brand/logo.webp'} alt={`Photo of ${d.name}`} width="600" height="600" />
+        <img src={d.photo ? `/images/people/${d.photo}` : '/favicon.svg'} alt={`Photo of ${d.name}`} width="600" height="600" />
         <ul class="links">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </aside>
       <div>
@@ -34,6 +37,12 @@ const links = [
           <div class="works">
             <h2>Works on</h2>
             <ul class="tags">{research.map((r) => <li><a class="tag" href={`/research/${r.id}/`}>{r.data.title}</a></li>)}</ul>
+          </div>
+        )}
+        {pubs.length > 0 && (
+          <div class="works">
+            <h2>Selected publications</h2>
+            {pubs.map((p) => <PubItem pub={p} />)}
           </div>
         )}
       </div>

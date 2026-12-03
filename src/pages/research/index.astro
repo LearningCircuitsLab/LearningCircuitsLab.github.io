@@ -1,14 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+import { marked } from '../../lib/inline';
+const all = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const research = all.filter((r) => !r.data.past);
+const past = all.filter((r) => r.data.past);
 ---
-<Base title="Research" description="Research lines of the Learning Circuits Lab: teaching signals, basal ganglia output pathways, innate and learned behaviour, sleep and learning in autoimmune encephalitis, automated behaviour and evolution.">
+<Base title="Research" description="Research lines of the Learning Circuits Lab: midbrain circuitry for instrumental learning, striatal control of innate escape, automated open behaviour, and sleep and learning in autoimmune encephalitis.">
   <section class="section">
     <div class="container">
       <span class="eyebrow">Research</span>
-      <h1>Learning, built on top of instinct</h1>
-      <p class="lead">Learning did not evolve in isolation: it acts through circuits that evolution shaped long before. Our research lines follow this idea from dopamine teaching signals to the midbrain, and from mouse models to patients.</p>
+      <h1>Learned and innate behaviour</h1>
+      <p class="lead">Learning does not start from scratch: it acts through circuits that already control innate behaviour, such as orienting and escape. Our research lines follow this idea from the basal ganglia to the midbrain, and from mouse models to patients.</p>
     </div>
   </section>
   {research.map((r, i) => (
@@ -23,19 +26,52 @@ const research = (await getCollection('research')).sort((a, b) => a.data.order -
           <p class="q">{r.data.question}</p>
           <p>{r.data.summary}</p>
           <ul class="tags">{r.data.keywords.map((k) => <li class="tag">{k}</li>)}</ul>
+          {r.data.funding && (
+            <p class="funding">{r.data.fundingLogo && <img src={`/images/brand/${r.data.fundingLogo}`} alt="" width="120" height="40" loading="lazy" />}<span set:html={marked(r.data.funding)} /></p>
+          )}
           <p style="margin-top:1.2em"><a class="more" href={`/research/${r.id}/`}>Read more</a></p>
         </div>
       </div>
     </section>
   ))}
+  {past.length > 0 && (
+    <section class="section past">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Past research</span>
+            <h2>Where we come from</h2>
+            <p class="lead">Projects from before the lab, which shaped the questions we ask today.</p>
+          </div>
+          <a class="more" href="/publications/">Publications</a>
+        </div>
+        <div class="grid cols-2">
+          {past.map((r) => (
+            <a class="card reveal" href={`/research/${r.id}/`}>
+              {r.data.image && <div class="media"><img src={r.data.image} alt={r.data.imageAlt ?? ''} loading="lazy" width="600" height="375" /></div>}
+              <div class="body">
+                <h3>{r.data.title}</h3>
+                <p class="q-small">{r.data.summary}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>
 <style>
   .row { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .row { grid-template-columns: 1fr 1.15fr; } .row.flip .fig { order: 2; } }
-  .fig { display: block; background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .fig { display: block; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
   .fig img { width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
   h2 a { color: var(--text); text-decoration: none; }
   h2 a:hover { color: var(--accent-ink); }
   .q { font-family: var(--font-serif); font-size: 1.25rem; color: var(--accent-ink); font-style: italic; }
-  .badge { align-self: flex-start; display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--warm); color: #fff; padding: .25em .6em; border-radius: 6px; margin-bottom: .8em; }
+  .q-small { color: var(--muted); margin: 0; }
+  .badge { align-self: flex-start; display: inline-block; margin-bottom: .8em; }
+  .funding { display: flex; align-items: center; gap: 12px; margin-top: 1.2em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .85rem; line-height: 1.45; color: var(--text); }
+  .funding span { overflow-wrap: anywhere; }
+  .funding img { height: 36px; width: auto; background: #fff; padding: 4px 6px; border-radius: 6px; flex: none; }
+  .past { border-top: 1px solid var(--line); }
 </style>

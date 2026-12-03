@@ -3,8 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { pub: CollectionEntry<'publications'>['data']; compact?: boolean }
 const { pub, compact = false } = Astro.props;
 const href = pub.url ?? (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
-// Bold the PI's name in author lists
-const authors = pub.authors.replace(/(Martínez Vergara H|Martinez Vergara H|Vergara HM|Vergara H\b)/g, '<strong>$1</strong>');
+// Bold lab members' names in author lists (add new members here)
+const authors = pub.authors.replace(/(Martínez Vergara H|Martinez Vergara H|Vergara HM|Vergara H\b|Crespo A\b|Crespo Vieira A\b|Dong N\b)/g, '<strong>$1</strong>');
 ---
 <article class:list={['pub', { compact }]}>
   {!compact && pub.image && <img class="thumb" src={`/images/pubs/${pub.image}`} alt="" loading="lazy" width="160" height="110" />}
