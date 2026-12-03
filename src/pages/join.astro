@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Join us" description="Open positions and opportunities to join the Learning Circuits Lab at IDIBAPS, Barcelona: PhD students, postdocs, master's and undergraduate students.">
+  <section class="section hero-join">
+    <div class="container narrow">
+      <span class="eyebrow">Join us</span>
+      <h1>Come and study how brains learn</h1>
+      <p class="lead">We are a young, collaborative group in the centre of Barcelona. We value curiosity, rigour, open science and a kind lab culture, and we welcome people from biology, physics, engineering, medicine and computer science.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="grid cols-3">
+        <div class="card"><div class="body">
+          <span class="badge">Open</span>
+          <h3>PhD: sleep and learning in autoimmune encephalitis</h3>
+          <p>A co-supervised PhD with Dr. Marianna Spatola at the interface of neuroimmunology and systems neuroscience, using mouse models, automated cognitive training, wireless sleep monitoring and optogenetics, with translation to patients. <a href="/research/sleep-learning-autoimmune-encephalitis/">About the project</a>.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Postdocs</h3>
+          <p>We support applications to fellowships such as Marie Skłodowska-Curie, Beatriu de Pinós, Juan de la Cierva and EMBO. Get in touch with a CV and a short description of your interests and why you want to join.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>PhD students</h3>
+          <p>Get in touch early to plan applications to La Caixa INPhINIT, FPI and university programmes. Experience with behaviour, programming (Python) or electronics is a plus, not a requirement.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Master's and undergraduate students</h3>
+          <p>We regularly host students for research projects and theses. Write to us a few months before you would like to start.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div>
+        <h2>Why here</h2>
+        <ul class="ticks">
+          <li>Part of the <a href="https://braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a>, with shared meetings and journal clubs across theoretical and experimental neuroscience.</li>
+          <li>Automated home-cage training, wireless optogenetics, fibre photometry and Neuropixels recordings.</li>
+          <li>At IDIBAPS and Hospital Clínic, next to clinicians studying neurological and psychiatric disease.</li>
+          <li>Barcelona: a vibrant neuroscience community, sea and mountains, and a great place to live.</li>
+        </ul>
+      </div>
+      <div class="apply card"><div class="body">
+        <h3>How to apply</h3>
+        <p>Email <a href="mailto:hmartinez@recerca.clinic.cat">Hernando</a> with:</p>
+        <ol>
+          <li>your CV,</li>
+          <li>a short statement (about one page) of your interests and why this lab,</li>
+          <li>the names of two referees.</li>
+        </ol>
+        <a class="btn" href="mailto:hmartinez@recerca.clinic.cat?subject=Joining%20the%20Learning%20Circuits%20Lab">Email Hernando</a>
+      </div></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero-join { background: radial-gradient(900px 400px at 90% 0%, var(--accent-soft), transparent 60%); }
+  .two { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1.2fr 1fr; } }
+  .ticks { list-style: none; padding: 0; }
+  .ticks li { padding-left: 32px; position: relative; margin-bottom: 14px; }
+  .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-ink); font-weight: 700; }
+  .apply .btn { align-self: flex-start; margin-top: 8px; }
+</style>

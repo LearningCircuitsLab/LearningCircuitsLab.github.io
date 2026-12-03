@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { person: CollectionEntry<'people'>; small?: boolean }
+const { person, small = false } = Astro.props;
+const d = person.data;
+---
+<a class:list={['person', { small }]} href={`/people/${person.id}/`}>
+  <img src={d.photo ? `/images/people/${d.photo}` : '/images/brand/logo.webp'} alt={`Photo of ${d.name}`} width="300" height="300" loading="lazy" />
+  <span class="name">{d.name}</span>
+  <span class="role">{d.role}</span>
+  {!small && d.short && <span class="short">{d.short}</span>}
+</a>
+
+<style>
+  .person { display: flex; flex-direction: column; text-decoration: none; color: inherit; gap: 4px; }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); margin-bottom: 10px; transition: transform .25s ease; background: var(--bg-alt); }
+  .person:hover img { transform: scale(1.02); }
+  .name { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--text); }
+  .role { color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
+  .short { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+  .small img { border-radius: 50%; width: 120px; height: 120px; margin: 0 auto 10px; }
+  .small { text-align: center; align-items: center; }
+  .small .name { font-size: 1rem; }
+</style>

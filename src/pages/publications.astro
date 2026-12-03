@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { getPublications } from '../lib/pubs';
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+const pubs = await getPublications();
+const years = [...new Set(pubs.map((p) => p.year))];
+---
+<Base title="Publications" description="Publications of the Learning Circuits Lab and its members.">
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Publications</span>
+      <h1>Publications</h1>
+      <p class="lead">Papers from the lab and earlier work by its members. * Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
+      {years.map((y) => (
+        <section class="year">
+          <h2>{y}</h2>
+          {pubs.filter((p) => p.year === y).map((p) => <PubItem pub={p} />)}
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .year { margin-top: 40px; }
+  .year h2 { font-size: 1.5rem; color: var(--accent-ink); border-bottom: 2px solid var(--accent); padding-bottom: .2em; display: inline-block; }
+</style>

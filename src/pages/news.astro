@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.date - +a.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<Base title="News" description="News from the Learning Circuits Lab.">
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">News</span>
+      <h1>What's new</h1>
+      <ol class="timeline">
+        {news.map((n) => (
+          <li>
+            <time datetime={n.date.toISOString()}>{fmt(n.date)}</time>
+            <p>{n.link ? <a href={n.link}>{n.title}</a> : n.title}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .timeline { list-style: none; margin: 40px 0 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 32px 12px; }
+  .timeline li::before { content: ""; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  time { color: var(--accent-ink); font-weight: 600; font-size: .9rem; }
+  .timeline p { margin: .2em 0 0; font-size: 1.05rem; }
+</style>

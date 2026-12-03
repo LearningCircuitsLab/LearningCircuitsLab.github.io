@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Research" description="Research lines of the Learning Circuits Lab: teaching signals, basal ganglia output pathways, innate and learned behaviour, sleep and learning in autoimmune encephalitis, automated behaviour and evolution.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Research</span>
+      <h1>Learning, built on top of instinct</h1>
+      <p class="lead">Learning did not evolve in isolation: it acts through circuits that evolution shaped long before. Our research lines follow this idea from dopamine teaching signals to the midbrain, and from mouse models to patients.</p>
+    </div>
+  </section>
+  {research.map((r, i) => (
+    <section class:list={['section', { alt: i % 2 === 0 }]}>
+      <div class:list={['container', 'row', 'reveal', { flip: i % 2 === 1 }]}>
+        {r.data.image && (
+          <a class="figure-light fig" href={`/research/${r.id}/`}><img src={r.data.image} alt={r.data.imageAlt ?? ''} loading="lazy" width="800" height="500" /></a>
+        )}
+        <div>
+          {r.data.status && <span class="badge">{r.data.status}</span>}
+          <h2><a href={`/research/${r.id}/`}>{r.data.title}</a></h2>
+          <p class="q">{r.data.question}</p>
+          <p>{r.data.summary}</p>
+          <ul class="tags">{r.data.keywords.map((k) => <li class="tag">{k}</li>)}</ul>
+          <p style="margin-top:1.2em"><a class="more" href={`/research/${r.id}/`}>Read more</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .row { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .row { grid-template-columns: 1fr 1.15fr; } .row.flip .fig { order: 2; } }
+  .fig { display: block; background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .fig img { width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; }
+  h2 a { color: var(--text); text-decoration: none; }
+  h2 a:hover { color: var(--accent-ink); }
+  .q { font-family: var(--font-serif); font-size: 1.25rem; color: var(--accent-ink); font-style: italic; }
+  .badge { align-self: flex-start; display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--warm); color: #fff; padding: .25em .6em; border-radius: 6px; margin-bottom: .8em; }
+</style>

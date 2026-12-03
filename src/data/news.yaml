@@ -1,0 +1,27 @@
+# Lab news, newest first. Dates can be YYYY-MM-DD; only month and year are shown.
+- id: rl26
+  date: 2026-11-01
+  title: "New research line with Marianna Spatola: sleep and learning in autoimmune encephalitis."
+  link: "/research/sleep-learning-autoimmune-encephalitis/"
+- id: training-village
+  date: 2026-09-01
+  title: "The Training Village, our open platform for automated rodent training with the de la Rocha lab, is out in eLife."
+  link: "https://doi.org/10.7554/eLife.111110.1"
+- id: fens-2026
+  date: 2026-07-04
+  title: "Nuo presents “Nigro-collicular pathways for appetitive and threat responses” at the FENS Forum in Barcelona. Hernando organises the FENS satellite “From Neural Circuits to Choices”."
+- id: nature-2025
+  date: 2025-06-01
+  title: "Our paper on dopaminergic action prediction errors is published in Nature."
+  link: "https://doi.org/10.1038/s41586-025-09008-9"
+- id: nuo
+  date: 2025-05-08
+  title: "Nuo Dong joins the lab as a PhD student."
+  link: "/people/nuo-dong/"
+- id: andres
+  date: 2025-03-01
+  title: "Andrés Crespo Vieira joins as lab manager."
+  link: "/people/andres-crespo/"
+- id: start
+  date: 2024-04-01
+  title: "The Learning Circuits Lab opens at IDIBAPS, within the Brain Circuits and Behavior Lab."

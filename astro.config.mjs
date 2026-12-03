@@ -1,0 +1,17 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://learningcircuitslab.github.io',
+  integrations: [sitemap()],
+  // Keep links to the old Jekyll site working
+  redirects: {
+    '/team': '/people/',
+    '/res1': '/research/learning-signals/',
+    '/res2': '/research/',
+    '/puc': '/research/',
+    '/vacancies': '/join/',
+    '/aboutwebsite': '/',
+  },
+});

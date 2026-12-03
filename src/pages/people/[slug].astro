@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const people = await getCollection('people');
+  return people.map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const research = (await getCollection('research')).filter((r) => r.data.people.includes(entry.id)).sort((a, b) => a.data.order - b.data.order);
+const links = [
+  d.email && { href: `mailto:${d.email}`, label: d.email },
+  d.website && { href: d.website, label: 'Personal website' },
+  d.scholar && { href: d.scholar, label: 'Google Scholar' },
+  d.orcid && { href: `https://orcid.org/${d.orcid}`, label: 'ORCID' },
+  d.github && { href: `https://github.com/${d.github}`, label: `GitHub · ${d.github}` },
+  d.bluesky && { href: `https://bsky.app/profile/${d.bluesky}`, label: `Bluesky · @${d.bluesky}` },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<Base title={d.name} description={`${d.name}, ${d.role} at the Learning Circuits Lab.`} image={d.photo ? `/images/people/${d.photo}` : undefined}>
+  <section class="section">
+    <div class="container profile">
+      <aside>
+        <img src={d.photo ? `/images/people/${d.photo}` : '/images/brand/logo.webp'} alt={`Photo of ${d.name}`} width="600" height="600" />
+        <ul class="links">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </aside>
+      <div>
+        <a class="back" href="/people/">← All people</a>
+        <h1>{d.name}</h1>
+        <p class="role">{d.role}{d.alumni && ' (alumni)'}</p>
+        <div class="prose"><Content /></div>
+        {research.length > 0 && (
+          <div class="works">
+            <h2>Works on</h2>
+            <ul class="tags">{research.map((r) => <li><a class="tag" href={`/research/${r.id}/`}>{r.data.title}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .profile { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .profile { grid-template-columns: 300px 1fr; } }
+  aside img { border-radius: var(--radius); width: 100%; max-width: 300px; aspect-ratio: 1; object-fit: cover; }
+  .links { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: .95rem; word-break: break-word; }
+  .back { font-weight: 600; text-decoration: none; display: inline-block; margin-bottom: 1em; }
+  .role { color: var(--accent-ink); font-weight: 600; font-size: 1.1rem; }
+  .works { margin-top: 40px; }
+  .works h2 { font-size: 1.4rem; }
+  .works .tag { text-decoration: none; display: inline-block; }
+</style>

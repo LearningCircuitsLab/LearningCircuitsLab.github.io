@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order || +a.data.start - +b.data.start);
+const current = all.filter((p) => !p.data.alumni);
+const alumni = all.filter((p) => p.data.alumni);
+---
+<Base title="People" description="Members of the Learning Circuits Lab at IDIBAPS, Barcelona.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">People</span>
+      <h1>The team</h1>
+      <p class="lead">We are biologists, engineers and computational scientists. We are part of the <a href="https://braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> with the groups of Jaime de la Rocha and Albert Compte, sharing equipment, meetings and journal clubs.</p>
+      <div class="grid people">
+        {current.map((p) => <PersonCard person={p} />)}
+      </div>
+      {alumni.length > 0 && (
+        <>
+          <h2 class="alumni-h">Alumni</h2>
+          <div class="grid people">{alumni.map((p) => <PersonCard person={p} />)}</div>
+        </>
+      )}
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container narrow" style="text-align:center">
+      <h2>Join us</h2>
+      <p class="lead" style="margin:0 auto 1.5em">We are looking for curious people who want to understand how brains learn.</p>
+      <a class="btn" href="/join/">Open positions</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .people { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 32px; margin-top: 40px; }
+  .alumni-h { margin-top: 64px; }
+</style>
