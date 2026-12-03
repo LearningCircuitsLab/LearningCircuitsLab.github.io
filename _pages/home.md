@@ -14,7 +14,7 @@ Learning Circuits Laboratory
 <div class="col-sm-12">
   <p>
   We are a research group at <a href="https://braincircuitsbehavior.org/">the Brain Circuits and Behavior Lab</a>
-  in the <a href="https://www.clinicbarcelona.org/en/idibaps">Instituto de Investigaciones Biomédicas August Pi i Sunyer</a>.
+  in the <a href="https://www.clinicbarcelona.org/en/professionals/hernando-martinez-vergara">Instituto de Investigaciones Biomédicas August Pi i Sunyer</a>.
   <br>
   We are interested in understanding the <strong>brain circuits that mediate acquired and innate behaviors</strong> in mice. Our main approaches and goals are:
     <ul>
