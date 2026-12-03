@@ -19,12 +19,18 @@
 - id: fens-poster-2026
   date: 2026-07-06
   tag: Poster
-  title: "Nuo presents “Nigro-collicular pathways for appetitive and threat responses” at the FENS Forum 2026 in Barcelona, with Andrés and Hernando."
+  title: "[Nuo](/team/nuo-dong/) presents “Nigro-collicular pathways for appetitive and threat responses” at the [FENS Forum 2026](https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026) in Barcelona."
+  link: "https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026"
 - id: fens-satellite-2026
   date: 2026-07-05
   tag: Event
-  title: "Hernando, Albert Compte and Jaime de la Rocha organise the BARCCSYN FENS satellite meeting [*From neural circuits to choices: multi-scale dynamics in decision making*](https://barccsyn.org/meetings/satellite) at IDIBAPS."
+  title: "Hernando, Albert Compte and Jaime de la Rocha organise the BARCCSYN satellite meeting of the [FENS Forum 2026](https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026), [*From neural circuits to choices: multi-scale dynamics in decision making*](https://barccsyn.org/meetings/satellite) at IDIBAPS."
   link: "https://barccsyn.org/meetings/satellite"
+- id: lidia
+  date: 2026-02-01
+  tag: People
+  title: "[Lidia Moreno Herrero](/team/lidia-moreno/) joins the lab for an undergraduate thesis."
+  link: "/team/lidia-moreno/"
 - id: barccsyn-2026
   date: 2026-05-28
   tag: Event
@@ -33,12 +39,12 @@
 - id: nature-2025
   date: 2025-06-01
   tag: Paper
-  title: "Our paper on dopaminergic action prediction errors is published in *Nature*."
+  title: "[Our paper on dopaminergic action prediction errors](https://doi.org/10.1038/s41586-025-09008-9) is published in *Nature*."
   link: "https://doi.org/10.1038/s41586-025-09008-9"
 - id: eloi-poster-2025
   date: 2025-05-22
   tag: Poster
-  title: "Eloi presents a poster on the undergraduate project at [BARCCSYN 2025](https://www.crm.cat/barccsyn-2025/)."
+  title: "[Eloi](/team/eloi-jacomet/) presents a poster on the undergraduate project at [BARCCSYN 2025](https://www.crm.cat/barccsyn-2025/)."
   link: "https://www.crm.cat/barccsyn-2025/"
 - id: nuo
   date: 2025-05-08
@@ -57,7 +63,8 @@
 - id: eloi
   date: 2025-01-15
   tag: People
-  title: "Eloi Jacomet Cecilia starts an undergraduate thesis in the lab."
+  title: "[Eloi Jacomet Cecilia](/team/eloi-jacomet/) starts an undergraduate thesis in the lab."
+  link: "/team/eloi-jacomet/"
 - id: barccsyn-2024
   date: 2024-05-30
   tag: Talk

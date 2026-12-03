@@ -1,13 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { pub: CollectionEntry<'publications'>['data']; compact?: boolean }
-const { pub, compact = false } = Astro.props;
+interface Props { pub: CollectionEntry<'publications'>['data']; compact?: boolean; thumb?: boolean }
+const { pub, compact = false, thumb = false } = Astro.props;
 const href = pub.url ?? (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
 // Bold lab members' names in author lists (add new members here)
 const authors = pub.authors.replace(/(Martínez Vergara H|Martinez Vergara H|Vergara HM|Vergara H\b|Crespo A\b|Crespo Vieira A\b|Dong N\b)/g, '<strong>$1</strong>');
 ---
 <article class:list={['pub', { compact }]}>
-  {!compact && pub.image && <img class="thumb" src={`/images/pubs/${pub.image}`} alt="" loading="lazy" width="160" height="110" />}
+  {!compact && thumb && pub.image && <img class="thumb" src={`/images/pubs/${pub.image}`} alt="" loading="lazy" width="160" height="110" />}
   <div>
     <h3>{href ? <a href={href}>{pub.title}</a> : pub.title}</h3>
     {!compact && <p class="authors" set:html={authors} />}
