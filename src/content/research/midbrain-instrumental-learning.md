@@ -2,8 +2,8 @@
 title: Midbrain circuitry mediating instrumental learning
 question: How do the outputs of the basal ganglia shape behaviour?
 summary: The tail of the striatum gains control of a sound-guided behaviour as mice learn. We follow its outputs into the midbrain to understand how learned information reaches the circuits that act.
-image: /images/research/ts-snr-colliculi.webp
-imageAlt: "Circuit diagram on brain sections: the tail of the striatum (TS) projects to the substantia nigra (SNr), which projects to the superior (SC) and inferior colliculus (IC); a sound reaches the IC and the mouse acts"
+image: /images/research/midbrain-brainrender.png
+imageAlt: "3D rendering of the mouse brain showing the striatum (green), the substantia nigra (red), the superior colliculus (blue) and the inferior colliculus (magenta)"
 order: 1
 funding: "Funded by MICIU/AEI/10.13039/501100011033 and ERDF/EU, project PID2023-150497OA-I00: *Midbrain circuitry mediating instrumental learning*."
 fundingLogo: aei.webp
@@ -17,5 +17,7 @@ In a recent [publication](https://doi.org/10.1038/s41586-025-09008-9), we have c
 1. the anatomy of functional connections, combining transsynaptic viral strategies with activity-based neuronal tagging;
 2. the identity of the cell types that constitute the midbrain circuits modulated by the tail of striatum, using high-throughput molecular techniques;
 3. the functional relevance of these circuits, employing pharmacological and optogenetic techniques, using behavioural modelling approaches to evaluate their contributions during learning.
+
+![Circuit diagram: the tail of the striatum (TS) projects to the substantia nigra (SNr), which projects to the superior (SC) and inferior colliculus (IC)](/images/research/ts-snr-colliculi.webp)
 
 These experiments will reveal the identity and the role of the cell types and circuits by which the tail of the striatum influences downstream structures, adding to our understanding of the function of the basal ganglia during learning and behaviour.
