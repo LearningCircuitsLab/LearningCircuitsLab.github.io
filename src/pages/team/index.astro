@@ -6,10 +6,10 @@ const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data
 const current = all.filter((p) => !p.data.alumni);
 const alumni = all.filter((p) => p.data.alumni);
 ---
-<Base title="People" description="Members of the Learning Circuits Lab at IDIBAPS, Barcelona.">
+<Base title="Team" description="Members of the Learning Circuits Lab at IDIBAPS, Barcelona.">
   <section class="section">
     <div class="container">
-      <span class="eyebrow">People</span>
+      <span class="eyebrow">Team</span>
       <h1>The team</h1>
       <p class="lead">We are biologists, engineers and computational scientists. We are part of the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> with the groups of Jaime de la Rocha and Albert Compte, sharing equipment, meetings and journal clubs.</p>
       <div class="grid people">
@@ -18,7 +18,7 @@ const alumni = all.filter((p) => p.data.alumni);
       {alumni.length > 0 && (
         <>
           <h2 class="alumni-h">Alumni</h2>
-          <div class="grid people">{alumni.map((p) => <PersonCard person={p} />)}</div>
+          <ul class="alumni">{alumni.map((p) => <li><a href={`/team/${p.id}/`}>{p.data.name}</a><span>{p.data.role}</span></li>)}</ul>
         </>
       )}
     </div>
@@ -34,4 +34,9 @@ const alumni = all.filter((p) => p.data.alumni);
 <style>
   .people { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 32px; margin-top: 40px; }
   .alumni-h { margin-top: 64px; }
+  .alumni { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px 32px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .alumni li { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .alumni a { font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .alumni a:hover { color: var(--accent-ink); }
+  .alumni span { color: var(--muted); font-size: .92rem; }
 </style>

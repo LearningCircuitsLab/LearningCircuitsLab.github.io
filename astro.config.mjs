@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // Keep links to the old Jekyll site working
   redirects: {
-    '/team': '/people/',
+    '/people': '/team/',
     '/res1': '/research/midbrain-instrumental-learning/',
     '/res2': '/research/',
     '/puc': '/research/',

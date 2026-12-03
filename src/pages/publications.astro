@@ -1,47 +1,48 @@
 ---
-import { getCollection } from 'astro:content';
-import { getPublications, getMemberPublications } from '../lib/pubs';
+import { getPublications } from '../lib/pubs';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
 const pubs = await getPublications();
+const selected = pubs.filter((p) => p.selected);
 const years = [...new Set(pubs.map((p) => p.year))];
-const people = await getCollection('people');
-const memberPubs = await getMemberPublications();
-const members = [...new Set(memberPubs.map((p) => p.member!))]
-  .map((id) => people.find((p) => p.id === id))
-  .filter((p) => p !== undefined)
-  .sort((a, b) => a.data.order - b.data.order);
+const href = (p: (typeof pubs)[number]) => p.url ?? (p.doi ? `https://doi.org/${p.doi}` : undefined);
 ---
-<Base title="Publications" description="Publications of the Learning Circuits Lab and its members.">
+<Base title="Publications" description="Publications of the Learning Circuits Lab.">
   <section class="section">
-    <div class="container narrow">
+    <div class="container">
       <span class="eyebrow">Publications</span>
-      <h1>Publications</h1>
-      <p class="lead">Papers from the lab and from Hernando's earlier work, followed by earlier work by other lab members. * Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
+      <h1>Selected publications</h1>
+      <div class="grid cols-3 selected">
+        {selected.map((p) => (
+          <a class="card reveal" href={href(p)}>
+            {p.image && <div class="media"><img src={`/images/pubs/${p.image}`} alt="" loading="lazy" width="600" height="375" /></div>}
+            <div class="body">
+              <span class="sel-meta"><em>{p.journal}</em> · {p.year}</span>
+              <h3>{p.title}</h3>
+              {p.summary && <p class="q">{p.summary}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container narrow">
+      <h2>All publications</h2>
+      <p>* Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
       {years.map((y) => (
         <section class="year">
-          <h2>{y}</h2>
+          <h3 class="yh">{y}</h3>
           {pubs.filter((p) => p.year === y).map((p) => <PubItem pub={p} />)}
         </section>
       ))}
-      {members.length > 0 && (
-        <section class="year members">
-          <h2>Earlier work by lab members</h2>
-          {members.map((m) => (
-            <div class="member">
-              <h3><a href={`/people/${m.id}/`}>{m.data.name}</a></h3>
-              {memberPubs.filter((p) => p.member === m.id).map((p) => <PubItem pub={p} />)}
-            </div>
-          ))}
-        </section>
-      )}
     </div>
   </section>
 </Base>
 <style>
-  .year { margin-top: 40px; }
-  .year h2 { font-size: 1.5rem; color: var(--accent-ink); border-bottom: 2px solid var(--accent); padding-bottom: .2em; display: inline-block; }
-  .members { margin-top: 72px; }
-  .member h3 { margin: 28px 0 0; font-size: 1.2rem; }
-  .member h3 a { color: var(--text); text-decoration: none; }
+  .selected { margin-top: 32px; }
+  .selected h3 { font-size: 1.15rem; line-height: 1.3; }
+  .sel-meta { font-size: .85rem; color: var(--accent-ink); font-weight: 600; }
+  .year { margin-top: 36px; }
+  .yh { font-size: 1.5rem; color: var(--accent-ink); border-bottom: 2px solid var(--accent); padding-bottom: .2em; display: inline-block; }
 </style>

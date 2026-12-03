@@ -56,6 +56,10 @@ const ogImage = new URL(image, Astro.site);
     </main>
     <Footer />
     <script>
+      // Links to other sites open in a new tab
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+        if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+      });
       const els = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(

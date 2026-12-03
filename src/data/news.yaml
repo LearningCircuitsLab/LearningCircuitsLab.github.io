@@ -11,6 +11,11 @@
   tag: Paper
   title: "The [Training Village](https://doi.org/10.7554/eLife.111110.1), our open platform for automated rodent training developed with [Jaime de la Rocha](https://www.clinicbarcelona.org/en/professionals/jaime-de-la-rocha) and the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/), is out in *eLife*."
   link: "https://doi.org/10.7554/eLife.111110.1"
+- id: senc-2026
+  date: 2026-06-15
+  tag: People
+  title: "Hernando is named a [Young Ambassador of the Spanish Society of Neuroscience (SENC)](https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/)."
+  link: "https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/"
 - id: fens-poster-2026
   date: 2026-07-06
   tag: Poster
@@ -25,20 +30,21 @@
   tag: Event
   title: "Hernando co-organises [BARCCSYN 2026](https://www.crm.cat/barccsyn_2026/), the 14th Barcelona Computational, Cognitive and Systems Neuroscience meeting."
   link: "https://www.crm.cat/barccsyn_2026/"
-- id: senc-2026
-  date: 2026-01-15
-  tag: People
-  title: "Hernando becomes a Young Ambassador of the Spanish Society of Neuroscience (SENC)."
 - id: nature-2025
   date: 2025-06-01
   tag: Paper
   title: "Our paper on dopaminergic action prediction errors is published in *Nature*."
   link: "https://doi.org/10.1038/s41586-025-09008-9"
+- id: eloi-poster-2025
+  date: 2025-05-22
+  tag: Poster
+  title: "Eloi presents a poster on the undergraduate project at [BARCCSYN 2025](https://www.crm.cat/barccsyn-2025/)."
+  link: "https://www.crm.cat/barccsyn-2025/"
 - id: nuo
   date: 2025-05-08
   tag: People
-  title: "[Nuo Dong](/people/nuo-dong/) joins the lab as a PhD student."
-  link: "/people/nuo-dong/"
+  title: "[Nuo Dong](/team/nuo-dong/) joins the lab as a PhD student."
+  link: "/team/nuo-dong/"
 - id: neucome-2025
   date: 2025-04-03
   tag: Talk
@@ -46,8 +52,8 @@
 - id: andres
   date: 2025-03-01
   tag: People
-  title: "[Andrés Crespo Vieira](/people/andres-crespo/) joins as lab manager."
-  link: "/people/andres-crespo/"
+  title: "[Andrés Crespo Vieira](/team/andres-crespo/) joins as lab manager."
+  link: "/team/andres-crespo/"
 - id: eloi
   date: 2025-01-15
   tag: People

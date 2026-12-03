@@ -1,17 +1,23 @@
 ---
 title: Control of innate escape by the tail of the striatum
-question: How does a striatal region that learns sound–action rules also control escape from threats?
-summary: The tail of the striatum is needed both for learned choices and for innate escape. We test whether its two midbrain output pathways divide the work by sense, hearing or vision, rather than by learned versus innate behaviour.
+question: How does the striatum take part in instinctive behaviour?
+summary: The tail of the striatum also shapes innate responses, like running from a looming shadow or a loud sound. We explore how it works with the midbrain to control these hard-wired behaviours, and how they relate to what animals learn.
 image: /images/research/escape-or-approach.webp
 imageAlt: "Diagram: visual and auditory stimuli, either reward-informative or threatening, reach the tail of the striatum (TS); the substantia nigra (SNr) projects to the superior (SC) and inferior colliculus (IC), driving escape or orienting and approach"
 order: 2
 keywords: [Defensive behaviour, Escape, Looming and sound threats, Chemogenetics, Fibre photometry]
 people: [nuo-dong, hernando-vergara, andres-crespo]
 ---
-Some behaviours do not need to be learned. A mouse runs for shelter when a shadow looms overhead or a loud sound sweeps towards it, the first time it ever meets them. These **innate defensive responses** are hard-wired by evolution, and they are controlled by the colliculi of the midbrain.
+Some behaviours do not need to be learned. A mouse runs for shelter when a shadow looms overhead or a loud sound sweeps towards it, the very first time it meets them. These **innate defensive responses** were shaped by evolution, and they rely on fast circuits in the midbrain, such as the **superior** and **inferior colliculus**.
 
-The **tail of the striatum** is critical both for these innate escapes and for **learned choices** guided by sound, and the explanations proposed for each of these roles are hard to reconcile. Two populations in the substantia nigra receive its input: one projects to the **superior colliculus**, the classic route for orienting and escape, and one to the **inferior colliculus**, an auditory nucleus that also mediates escape from threatening sounds.
+The **tail of the striatum**, the same region that takes control of learned, sound-guided choices, also influences these escapes. It reaches the colliculi through the substantia nigra, placing the basal ganglia in a position to modulate instinct as well as learning.
 
-We propose that these outputs are organised by **sensory modality** rather than by **behavioural domain**: the inferior colliculus pathway would serve sound-guided behaviour and the superior colliculus pathway vision-guided behaviour, whether innate or learned. We test this by crossing modality and domain in the same animals: mice perform auditory and visual versions of a rewarded choice task and face auditory and visual threats, while we silence each pathway and record both at once.
+We are curious about questions such as:
 
-Understanding how the same circuit serves instinct and learning matters beyond the lab: the basal ganglia are at the core of disorders as different as Parkinson's disease, anxiety and obsessive–compulsive disorder.
+- What does the striatum tell the midbrain when an animal faces a threat?
+- How do innate and learned responses to the same sound or sight cooperate or compete?
+- How does experience change the way animals respond to danger?
+
+To explore them we present mice with visual and auditory threats, as well as rewarded tasks, while we record and manipulate the striatal and nigral pathways that reach the midbrain.
+
+The basal ganglia are at the core of disorders as different as Parkinson's disease, anxiety and obsessive–compulsive disorder, so understanding how they balance instinct and learning matters beyond the lab.

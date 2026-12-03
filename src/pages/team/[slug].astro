@@ -25,11 +25,11 @@ const links = [
   <section class="section">
     <div class="container profile">
       <aside>
-        <img src={d.photo ? `/images/people/${d.photo}` : '/favicon.svg'} alt={`Photo of ${d.name}`} width="600" height="600" />
+        {!d.alumni && <img src={d.photo ? `/images/people/${d.photo}` : '/favicon.svg'} alt={`Photo of ${d.name}`} width="600" height="600" />}
         <ul class="links">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </aside>
       <div>
-        <a class="back" href="/people/">← All people</a>
+        <a class="back" href="/team/">← Team</a>
         <h1>{d.name}</h1>
         <p class="role">{d.role}{d.alumni && ' (alumni)'}</p>
         <div class="prose"><Content /></div>

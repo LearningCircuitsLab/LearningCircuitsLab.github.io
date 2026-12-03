@@ -4,7 +4,7 @@ interface Props { person: CollectionEntry<'people'>; small?: boolean }
 const { person, small = false } = Astro.props;
 const d = person.data;
 ---
-<a class:list={['person', { small }]} href={`/people/${person.id}/`}>
+<a class:list={['person', { small }]} href={`/team/${person.id}/`}>
   <img src={d.photo ? `/images/people/${d.photo}` : '/favicon.svg'} alt={`Photo of ${d.name}`} width="300" height="300" loading="lazy" />
   <span class="name">{d.name}</span>
   <span class="role">{d.role}</span>

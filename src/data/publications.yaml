@@ -6,15 +6,19 @@
   journal: "eLife (Reviewed Preprint)"
   year: 2026
   doi: "10.7554/eLife.111110.1"
+  image: "training-village.webp"
   summary: "An open-source, affordable and fully automated system in which groups of mice live in enriched arenas and train individually, around the clock, in cognitive tasks."
   lab: true
+  selected: true
 - id: platynereis-atlas-2025
   title: "A whole-body cell type atlas mapped into an electron microscopy volume of an annelid worm"
   authors: "Oel AP*, Cros CCDR*, Pan L*, Buglakova E*, Haury Parra S*, …, Martínez Vergara H, …, Kreshuk A, Arendt D"
   journal: "bioRxiv"
   year: 2025
   doi: "10.1101/2025.10.30.685666"
+  image: "platycell.webp"
   summary: "A single-cell transcriptome mapped onto every cell of an entire animal, revealing neuronal families conserved with vertebrates."
+  selected: true
 - id: ape-2025
   title: "Dopaminergic action prediction errors serve as a value-free teaching signal"
   authors: "Greenstreet F*, Martínez Vergara H*, Johansson Y*, Pati S, Schwarz L, …, Clopath C, Stephenson-Jones M"
@@ -24,6 +28,7 @@
   image: "ape.webp"
   summary: "Dopamine in the tail of the striatum signals the difference between the expected and the performed action, a value-free teaching signal that makes stimulus–action associations stable."
   featured: true
+  selected: true
 - id: alzheimer-biomarker-2025
   title: "Multimodal blood-based biomarker panel reveals altered lysosomal ionic content in Alzheimer's disease"
   authors: "Deivasigamani S, Thekkan S, Vergara HM, Conolly O, …, Krishnan Y, Modi S"

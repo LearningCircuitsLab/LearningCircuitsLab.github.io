@@ -1,7 +1,7 @@
 ---
 const links = [
   { href: '/research/', label: 'Research' },
-  { href: '/people/', label: 'People' },
+  { href: '/team/', label: 'Team' },
   { href: '/publications/', label: 'Publications' },
   { href: '/resources/', label: 'Resources' },
   { href: '/news/', label: 'News' },
@@ -13,8 +13,8 @@ const isActive = (href: string) => path.startsWith(href);
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">
-      <img class="only-light" src="/images/brand/logo-light.svg" alt="" width="60" height="44" />
-      <img class="only-dark" src="/images/brand/logo-dark.svg" alt="" width="60" height="44" />
+      <img class="only-light" src="/images/brand/logo-light.webp" alt="" width="66" height="44" />
+      <img class="only-dark" src="/images/brand/logo-dark.webp" alt="" width="66" height="44" />
       <span>Learning Circuits <em>Lab</em></span>
     </a>
     <div class="tools">
@@ -67,7 +67,7 @@ const isActive = (href: string) => path.startsWith(href);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; }
-  .brand img { width: 60px; height: 44px; object-fit: contain; }
+  .brand img { width: 66px; height: 44px; object-fit: contain; }
   .tools { display: flex; align-items: center; gap: 4px; order: 3; }
   .theme-toggle { background: none; border: 1px solid var(--line); color: var(--text); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; margin-left: 8px; }
   .theme-toggle:hover { background: var(--accent-soft); color: var(--accent-ink); }

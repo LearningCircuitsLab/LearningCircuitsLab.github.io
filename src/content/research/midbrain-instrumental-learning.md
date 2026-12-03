@@ -1,7 +1,7 @@
 ---
 title: Midbrain circuitry mediating instrumental learning
-question: How do the outputs of the basal ganglia act on the midbrain to shape behaviour during and after learning?
-summary: The tail of the striatum gains control of a sound-guided choice as mice learn. We map how its outputs, through the substantia nigra, reach the superior and inferior colliculus, and what these circuits do during learning.
+question: How do the outputs of the basal ganglia shape behaviour?
+summary: The tail of the striatum gains control of a sound-guided behaviour as mice learn. We follow its outputs into the midbrain to understand how learned information reaches the circuits that act.
 image: /images/research/ts-snr-colliculi.webp
 imageAlt: "Circuit diagram on brain sections: the tail of the striatum (TS) projects to the substantia nigra (SNr), which projects to the superior (SC) and inferior colliculus (IC); a sound reaches the IC and the mouse acts"
 order: 1

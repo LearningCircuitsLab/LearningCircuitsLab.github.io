@@ -1,6 +1,6 @@
 ---
 title: Sleep, learning and autoimmune encephalitis
-question: Which brain circuits break down when antibodies attack synapses, and how does disrupted sleep impair learning?
+question: How do sleep, learning and the immune system interact in the brain?
 summary: With the Spatola group we map the circuits of learning, memory and sleep in mouse models of NMDAR and LGI1 encephalitis, and translate the findings to patients.
 image: /images/gallery/cortex.webp
 imageAlt: Fluorescence image of cortical neurons

@@ -14,22 +14,32 @@ const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.
 const people = (await getCollection('people', (p) => !p.data.alumni)).sort((a, b) => a.data.order - b.data.order);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
+// Questions nested under the main question in the hero
+const subquestions = [
+  { k: 'Downstream control', t: 'How do basal ganglia outputs steer the circuits that act?' },
+  { k: 'Learning', t: 'How does this control change as we learn?' },
+  { k: 'Instinct', t: 'How do learned and innate behaviours meet?' },
+  { k: 'Disease', t: 'What changes when these circuits fail?' },
+];
+
 // Method icons for the Approaches composition (files in public/images/icons/)
 const methods = [
   { icon: 'training-village', label: 'Training Village' },
   { icon: 'wireless-opto', label: 'Wireless optogenetics' },
   { icon: 'fiber-photometry', label: 'Fibre photometry' },
-  { icon: 'latent', label: 'Multi-fibre photometry' },
+  { icon: 'fendo', label: '2p-FENDO' },
   { icon: 'ephys-probe', label: 'Neuropixels' },
   { icon: 'dreadds', label: 'Chemogenetics' },
   { icon: 'transsynaptic', label: 'Viral circuit tracing' },
   { icon: 'trap', label: 'Activity tagging' },
   { icon: 'tissue-clearing', label: 'Whole-brain imaging' },
   { icon: 'scrnaseq', label: 'Single-cell transcriptomics' },
-  { icon: 'fendo', label: 'Behavioural analysis' },
+  { icon: 'fendo-behaviour', label: 'Behavioural analysis' },
   { icon: 'glm-hmm', label: 'Latent-state models' },
   { icon: 'psychometric', label: 'Population dynamics' },
 ];
+// Honeycomb rows (5, 4, 4) on wide screens
+const methodRows = [methods.slice(0, 5), methods.slice(5, 9), methods.slice(9)];
 ---
 <Base>
   <!-- Hero -->
@@ -37,11 +47,13 @@ const methods = [
     <div class="container hero-grid">
       <div class="hero-text">
         <span class="eyebrow">Learning Circuits Lab · IDIBAPS, Barcelona</span>
-        <h1>How do <span class="hl">learned</span> behaviours take control of <span class="hl2">innate</span> ones?</h1>
+        <h1>How do the basal ganglia <span class="hl">orchestrate</span> behaviour?</h1>
+        <ul class="subq">
+          {subquestions.map((q) => <li><span class="sq-k">{q.k}</span><span class="sq-t">{q.t}</span></li>)}
+        </ul>
         <p class="lead">
           Some behaviours come built in, like turning towards a sound or fleeing a threat. Others are
-          learned. We study how the basal ganglia turn experience into action by working through the
-          midbrain circuits that control innate behaviour, combining automated training, circuit tools,
+          learned. We study how the basal ganglia shape both, combining automated training, circuit tools,
           neural recordings and models in mice, and linking them to human disease.
         </p>
         <div class="cta">
@@ -60,9 +72,7 @@ const methods = [
     <section class="section alt">
       <div class="container feature reveal">
         <div class="feature-media">
-          <video autoplay muted loop playsinline poster="/images/gallery/behavior-poster.webp" aria-label="A mouse performing a sound-guided choice, with tracked body parts">
-            <source src="/media/behavior-tracking.mp4" type="video/mp4" />
-          </video>
+          <img src="/media/Montage.jpg" alt="Coronal sections of the mouse brain from front to back, with signals in the striatum highlighted in pink" width="1368" height="640" loading="lazy" />
         </div>
         <div class="feature-text">
           <span class="eyebrow">Featured finding · {featured.journal} {featured.year}</span>
@@ -113,17 +123,23 @@ const methods = [
     <div class="container approaches reveal">
       <div>
         <span class="eyebrow">Approaches</span>
-        <h2>From behaviour to circuits, and back</h2>
+        <h2>Manipulate and record from neural circuits</h2>
         <p class="lead">Mice train themselves around the clock in our open <a href="/research/automated-behaviour/">Training Village</a>. We then ask which pathways are needed, what they encode and how this changes with learning, from single cells to behavioural strategies.</p>
       </div>
-      <ul class="methods" aria-label="Methods we use">
-        {methods.map((m, i) => (
-          <li style={`--i:${i}`}>
-            <span class="tile"><img src={`/images/icons/${m.icon}.webp`} alt="" loading="lazy" /></span>
-            <span class="mlabel">{m.label}</span>
-          </li>
+      <div class="methods" role="list" aria-label="Methods we use">
+        {methodRows.map((row, r) => (
+          <div class="mrow">
+            {row.map((m, i) => (
+              <div class="method" role="listitem" style={`--i:${r * 5 + i}`}>
+                <div class="float">
+                  <span class="tile"><img src={`/images/icons/${m.icon}.webp`} alt="" loading="lazy" width="256" height="256" /></span>
+                  <span class="mlabel">{m.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -186,10 +202,10 @@ const methods = [
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">People</span>
+          <span class="eyebrow">Team</span>
           <h2>The team</h2>
         </div>
-        <a class="more" href="/people/">Meet everyone</a>
+        <a class="more" href="/team/">Meet everyone</a>
       </div>
       <div class="people-strip reveal">
         {people.map((p) => <PersonCard person={p} small />)}
@@ -214,12 +230,49 @@ const methods = [
   </section>
 </Base>
 
+<script>
+  // Method icons drift away from the cursor (desktop only, respects reduced motion).
+  const box = document.querySelector<HTMLElement>('.methods');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (box && !reduce && matchMedia('(pointer: fine)').matches) {
+    const items = [...box.querySelectorAll<HTMLElement>('.float')];
+    const R = 130, PUSH = 46;
+    let frame = 0, px = 0, py = 0;
+    const update = () => {
+      frame = 0;
+      for (const el of items) {
+        // Rest position comes from the untransformed parent, so the push never feeds back on itself
+        const r = el.parentElement!.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height * 0.4;
+        const dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy) || 1;
+        const k = d < R ? (1 - d / R) * PUSH : 0;
+        el.style.setProperty('--dx', `${(dx / d) * k}px`);
+        el.style.setProperty('--dy', `${(dy / d) * k}px`);
+      }
+    };
+    box.closest('section')!.addEventListener('pointermove', (e) => {
+      px = e.clientX; py = e.clientY;
+      if (!frame) frame = requestAnimationFrame(update);
+    });
+    box.closest('section')!.addEventListener('pointerleave', () => {
+      items.forEach((el) => { el.style.setProperty('--dx', '0px'); el.style.setProperty('--dy', '0px'); });
+    });
+  }
+</script>
+
 <style>
   .hero { padding: 56px 0 72px; background:
       radial-gradient(1200px 500px at 85% 10%, var(--accent-soft), transparent 60%), var(--bg); }
   .hero-grid { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } .hero { padding: 88px 0 96px; } }
-  .hero h1 { margin-bottom: .4em; }
+  .hero h1 { margin-bottom: .5em; }
+  .subq { list-style: none; padding: 0; margin: 0 0 1.4em; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .subq { grid-template-columns: 1fr 1fr; } }
+  .subq li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--surface) 70%, transparent); border-radius: 0 10px 10px 0; }
+  .sq-k { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .sq-t { font-size: .98rem; line-height: 1.4; }
+  .subq li:nth-child(3) { border-left-color: var(--warm); }
+  .subq li:nth-child(3) .sq-k { color: var(--warm); }
   .hl { color: var(--accent-ink); font-style: italic; }
   .hl2 { color: var(--warm); font-style: italic; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -227,21 +280,27 @@ const methods = [
 
   .feature { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1.1fr; } }
-  .feature-media video { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; aspect-ratio: 4 / 3; object-fit: cover; }
+  .feature-media img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; }
   .cite { font-weight: 600; }
 
   .approaches { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: center; }
   @media (min-width: 900px) { .approaches { grid-template-columns: 1fr 1.15fr; } }
   /* Method icons: a loose honeycomb of round tiles that drift gently */
-  .methods { list-style: none; margin: 0; padding: 0 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 10px; }
-  @media (min-width: 560px) { .methods { grid-template-columns: repeat(5, 1fr); } }
-  .methods li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-  .methods li:nth-child(even) { transform: translateY(38px); }
-  .tile { width: clamp(64px, 15vw, 96px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line);
+  .methods { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
+  .mrow { display: flex; justify-content: center; gap: 14px; }
+  .method { width: 104px; display: flex; justify-content: center; }
+  .float { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform .35s cubic-bezier(.2, .8, .3, 1); will-change: transform; }
+  .tile { width: 92px; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line);
     animation: drift 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.9s); }
-  .tile img { width: 68%; height: 68%; object-fit: contain; }
-  .mlabel { font-size: .74rem; line-height: 1.25; color: var(--muted); font-weight: 500; max-width: 11ch; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; }
+  .mlabel { font-size: .76rem; line-height: 1.25; color: var(--muted); font-weight: 500; max-width: 13ch; min-height: 2.5em; }
   @keyframes drift { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+  @media (max-width: 620px) {
+    .methods { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px 6px; }
+    .mrow { display: contents; }
+    .method { width: 84px; }
+    .tile { width: 72px; }
+  }
   @media (prefers-reduced-motion: reduce) { .tile { animation: none; } }
 
   .cols-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }

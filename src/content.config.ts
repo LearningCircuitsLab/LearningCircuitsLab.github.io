@@ -57,6 +57,7 @@ const publications = defineCollection({
     summary: z.string().optional(),
     lab: z.boolean().default(false), // work done in the lab (vs. earlier work)
     featured: z.boolean().default(false),
+    selected: z.boolean().default(false), // shown in 'Selected publications' (needs an image)
     member: z.string().optional(), // earlier work by a lab member (their people/ file name)
   }),
 });

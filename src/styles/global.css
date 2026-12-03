@@ -37,7 +37,7 @@
     --accent-soft: #123432;
     --btn-ink: #0f1416;
     --band: #0d3b38;
-    --figure-bg: #f4f4f2;
+    --figure-bg: #ffffff;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
     color-scheme: dark;
 }
@@ -54,7 +54,7 @@
       --accent-soft: #123432;
       --btn-ink: #0f1416;
       --band: #0d3b38;
-      --figure-bg: #f4f4f2;
+      --figure-bg: #ffffff;
       --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
       color-scheme: dark;
   }
@@ -140,7 +140,7 @@ p { margin: 0 0 1em; }
   text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease;
 }
 a.card:hover { transform: translateY(-3px); color: inherit; }
-.card .media { aspect-ratio: 16 / 10; background: #f4f4f2; display: grid; place-items: center; overflow: hidden; }
+.card .media { aspect-ratio: 16 / 10; background: #ffffff; display: grid; place-items: center; overflow: hidden; }
 .card .media img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
 .card .media.cover img { object-fit: cover; padding: 0; }
 .card .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -158,7 +158,7 @@ a.card:hover { transform: translateY(-3px); color: inherit; }
 /* Prose (Markdown content) */
 .prose { max-width: 46rem; }
 .prose h2 { margin-top: 1.6em; font-size: 1.6rem; }
-.prose img { border-radius: var(--radius); margin: 1.5em 0; background: #f4f4f2; padding: 12px; }
+.prose img { border-radius: var(--radius); margin: 1.5em 0; background: #ffffff; padding: 12px; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: .3em 0; }
 .prose strong { font-weight: 650; }

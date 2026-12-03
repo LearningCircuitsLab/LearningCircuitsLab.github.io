@@ -6,39 +6,28 @@ const tools = [
   {
     title: 'Online training reports',
     text: 'Automatic Quarto reports generated from Training Village data, so every animal’s progress can be checked from anywhere.',
-    links: [{ label: 'Code', href: 'https://github.com/LearningCircuitsLab/village-report-generator' }],
+    links: [
+      { label: 'Reports', href: 'https://learningcircuitslab.github.io/village-report-generator/' },
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/village-report-generator/documentation/' },
+      { label: 'Code', href: 'https://github.com/LearningCircuitsLab/village-report-generator' },
+    ],
   },
   {
     title: 'Behaviour explorer',
-    text: 'An interactive Dash app to browse, plot and compare behavioural data across animals and sessions.',
-    links: [{ label: 'Code', href: 'https://github.com/LearningCircuitsLab/behavior-data-visualizer' }],
+    text: 'An interactive dashboard to browse, plot and compare the behaviour of Training Village mice, day by day.',
+    links: [
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/behavior-data-visualizer/' },
+      { label: 'Code', href: 'https://github.com/LearningCircuitsLab/behavior-data-visualizer' },
+    ],
   },
   {
     title: 'Behaviour analysis',
     text: 'The Python package and notebooks we use to analyse choice behaviour, psychometrics and learning curves.',
     links: [
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/lecilab-behavior-analysis/' },
       { label: 'Package', href: 'https://github.com/LearningCircuitsLab/lecilab-behavior-analysis' },
       { label: 'Notebooks', href: 'https://github.com/LearningCircuitsLab/behavior-analysis-notebooks' },
     ],
-  },
-  {
-    title: 'Task code',
-    text: 'Code for our auditory decision tasks, sound localisation paradigm and escape behaviour experiments.',
-    links: [
-      { label: 'Auditory task', href: 'https://github.com/LearningCircuitsLab/auditory-task-python' },
-      { label: 'Sound localisation', href: 'https://github.com/LearningCircuitsLab/sound_localization_paradigm' },
-      { label: 'Escape behaviour', href: 'https://github.com/LearningCircuitsLab/escape-behavior-code' },
-    ],
-  },
-  {
-    title: 'Wireless optogenetics',
-    text: 'Together with Jeff Erlich’s lab we use OptoGrid, an open wireless system for optogenetics in freely moving animals.',
-    links: [{ label: 'OptoGrid', href: 'https://github.com/erlichlab/optogrid' }],
-  },
-  {
-    title: 'Learning resources',
-    text: 'Reading lists and tutorials we put together for new lab members and students.',
-    links: [{ label: 'Code', href: 'https://github.com/LearningCircuitsLab/learning_resources' }],
   },
 ];
 ---
@@ -57,7 +46,7 @@ const tools = [
         <img src="/images/resources/training-village-illustration.webp" alt="Drawing of the Training Village: two home cages joined by a corridor to an operant box, with mice moving freely between them" width="1400" height="919" loading="lazy" />
       </figure>
       <div>
-        <span class="eyebrow">Flagship project</span>
+        <span class="eyebrow">Continuous and automated cognitive training</span>
         <h2>Training Village</h2>
         <p>An open-source system in which groups of mice live together and train themselves, around the clock, in an operant box connected to their home cage. Each animal is identified by its RFID tag, and training difficulty adapts to its own performance. It cuts experimenter time and lets us study learning over months.</p>
         <p>Developed with the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> (Jaime de la Rocha group) at IDIBAPS.</p>
@@ -88,14 +77,6 @@ const tools = [
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container narrow reveal">
-      <figure class="figure-light plots">
-        <img src="/images/resources/village-plots.webp" alt="Example data from the Training Village: occupancy of the operant box across days, sessions per animal, and learning curves over months" width="1200" height="903" loading="lazy" />
-        <figcaption>What the Training Village produces: animals spread their sessions through day and night, the box is in use about 80% of the time, and performance can be followed over months.</figcaption>
-      </figure>
-    </div>
-  </section>
 </Base>
 <style>
   .village { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
@@ -104,5 +85,4 @@ const tools = [
   figure img { border-radius: 8px; width: 100%; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .tool-links { display: flex; flex-wrap: wrap; gap: 14px; margin: auto 0 0; padding-top: 10px; font-weight: 600; font-size: .95rem; }
-  .plots figcaption { color: #5b6670; font-size: .92rem; padding: 12px 6px 4px; }
 </style>
