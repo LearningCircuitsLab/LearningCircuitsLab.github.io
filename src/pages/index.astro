@@ -14,6 +14,34 @@ const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.
 const people = (await getCollection('people', (p) => !p.data.alumni)).sort((a, b) => a.data.order - b.data.order);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
+// Where we work: logos, titles and text for the community section
+const affiliations = [
+  {
+    tag: 'Our home',
+    title: 'Brain Circuits and Behavior Lab',
+    href: 'https://www.braincircuitsbehavior.org/',
+    logos: [{ src: '/images/brand/bcb.webp', cls: 'round' }],
+    text: 'We share space, equipment, lab meetings and software tutorials with the groups of <strong>Jaime de la Rocha</strong> and <strong>Albert Compte</strong>, bringing together theory and experiments on cortical and subcortical circuits.',
+  },
+  {
+    tag: 'Our community',
+    title: 'BARCCSYN',
+    href: 'https://barccsyn.org/',
+    logos: [
+      { src: '/images/brand/barccsyn-white.webp', cls: 'only-light' },
+      { src: '/images/brand/barccsyn-black.webp', cls: 'only-dark' },
+    ],
+    text: 'The Barcelona Computational, Cognitive and Systems Neuroscience community: a monthly webinar, a weekly journal club, an annual retreat and a city-wide conference, which we help organise.',
+  },
+  {
+    tag: 'Our institution',
+    title: 'IDIBAPS · Clínic Barcelona · Universitat de Barcelona',
+    href: 'https://www.clinicbarcelona.org/en/idibaps',
+    logos: [{ src: '/images/brand/IDIBAPS-clinic-UB-logos.png', cls: 'panel' }],
+    text: 'We are part of IDIBAPS, the research institute of Hospital Clínic de Barcelona, linked to the University of Barcelona, working next to clinicians who study neurological and psychiatric disease.',
+  },
+];
+
 // Questions nested under the main question in the hero
 const subquestions = [
   { k: 'Downstream control', t: 'How do basal ganglia outputs steer the circuits that act?' },
@@ -152,21 +180,20 @@ const methodRows = [methods.slice(0, 5), methods.slice(5, 9), methods.slice(9)];
           <h2>Part of a bigger community</h2>
         </div>
       </div>
-      <div class="community">
-        <a class="ccard reveal" href="https://www.braincircuitsbehavior.org/">
-          <span class="ctag">Our home at IDIBAPS</span>
-          <h3>Brain Circuits and Behavior Lab</h3>
-          <p>We share space, equipment, lab meetings and software tutorials with the groups of <strong>Jaime de la Rocha</strong> and <strong>Albert Compte</strong>, bringing together theory and experiments on cortical and subcortical circuits.</p>
-          <span class="more">braincircuitsbehavior.org</span>
-        </a>
-        <a class="ccard reveal" href="https://barccsyn.org/">
-          <img class="only-light clogo" src="/images/brand/barccsyn-white.webp" alt="BARCCSYN" width="600" height="243" loading="lazy" />
-          <img class="only-dark clogo" src="/images/brand/barccsyn-black.webp" alt="BARCCSYN" width="600" height="243" loading="lazy" />
-          <h3>BARCCSYN</h3>
-          <p>The Barcelona Computational, Cognitive and Systems Neuroscience community: a monthly webinar, a weekly journal club, an annual retreat and a city-wide conference, which we help organise.</p>
-          <span class="more">barccsyn.org</span>
-        </a>
-      </div>
+      <ul class="community">
+        {affiliations.map((c) => (
+          <li class="crow reveal">
+            <a class="clogo-box" href={c.href} aria-label={c.title}>
+              {c.logos.map((l) => <img class:list={['clogo', l.cls]} src={l.src} alt="" loading="lazy" />)}
+            </a>
+            <div class="ctext">
+              <span class="ctag">{c.tag}</span>
+              <h3><a href={c.href}>{c.title}</a></h3>
+              <p set:html={c.text} />
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -304,15 +331,19 @@ const methodRows = [methods.slice(0, 5), methods.slice(5, 9), methods.slice(9)];
   @media (prefers-reduced-motion: reduce) { .tile { animation: none; } }
 
   .cols-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  .community { display: grid; gap: 24px; grid-template-columns: 1fr; }
-  @media (min-width: 820px) { .community { grid-template-columns: 1fr 1fr; } }
-  .ccard { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: transform .2s ease; }
-  .ccard:hover { transform: translateY(-3px); color: var(--text); }
-  .ccard h3 { margin: 0; font-size: 1.5rem; }
-  .ccard p { margin: 0; color: var(--muted); }
-  .ccard .more { margin-top: auto; padding-top: 10px; color: var(--accent-ink); }
+  .community { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .crow { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  @media (min-width: 720px) { .crow { grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 32px; } }
+  .clogo-box { display: grid; place-items: center; height: 130px; border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 14px; }
+  .crow:nth-child(2) .clogo-box { background: transparent; border: 0; padding: 0; }
+  .clogo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .clogo.round { height: 100px; width: 100px; }
+  .clogo.only-light, .clogo.only-dark { border-radius: 10px; max-height: 100px; }
+  .ctext h3 { margin: 4px 0 8px; font-size: 1.45rem; }
+  .ctext h3 a { color: var(--text); text-decoration: none; }
+  .ctext h3 a:hover { color: var(--accent-ink); }
+  .ctext p { margin: 0; color: var(--muted); }
   .ctag { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--warm); }
-  .clogo { align-self: flex-start; height: 64px; width: auto; border-radius: 6px; margin-bottom: 6px; }
 
   .two-col { display: grid; gap: 48px; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .two-col { grid-template-columns: 1.2fr 1fr; } }
