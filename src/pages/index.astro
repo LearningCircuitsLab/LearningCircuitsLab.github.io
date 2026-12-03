@@ -336,7 +336,7 @@ const methodRows = [methods.slice(0, 5), methods.slice(5, 9), methods.slice(9)];
   @media (min-width: 720px) { .crow { grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 32px; } }
   .clogo-box { display: grid; place-items: center; height: 130px; border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 14px; }
   .crow:nth-child(2) .clogo-box { background: transparent; border: 0; padding: 0; }
-  .clogo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .clogo { max-width: 100%; max-height: 100px; min-height: 0; width: auto; height: auto; object-fit: contain; }
   .clogo.round { height: 100px; width: 100px; }
   .clogo.only-light, .clogo.only-dark { border-radius: 10px; max-height: 100px; }
   .ctext h3 { margin: 4px 0 8px; font-size: 1.45rem; }
