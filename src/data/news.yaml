@@ -1,6 +1,16 @@
 # Lab news. Dates can be YYYY-MM-DD; only month and year are shown, grouped by year.
 # "title" accepts inline Markdown: [text](url), *italic*, **bold**. "link" (optional) makes the whole item clickable on the home page.
 # "tag" (optional): Paper, People, Event, Talk, Poster, Lab.
+- id: jules
+  date: 2026-10-01
+  tag: People
+  title: "[Jules Santandreu Hofmann](/team/jules-santandreu/) joins the lab for an undergraduate research project."
+  link: "/team/jules-santandreu/"
+- id: lidia-graduates
+  date: 2026-09-15
+  tag: People
+  title: "[Lidia Moreno Herrero](/team/lidia-moreno/) graduates after finishing an undergraduate thesis in the lab. Congratulations!"
+  link: "/team/lidia-moreno/"
 - id: rl26
   date: 2026-11-01
   tag: Lab
@@ -41,6 +51,11 @@
   tag: Paper
   title: "[Our paper on dopaminergic action prediction errors](https://doi.org/10.1038/s41586-025-09008-9) is published in *Nature*."
   link: "https://doi.org/10.1038/s41586-025-09008-9"
+- id: eloi-graduates
+  date: 2025-08-15
+  tag: People
+  title: "[Eloi Jacomet Cecilia](/team/eloi-jacomet/) graduates after finishing an undergraduate thesis in the lab. Congratulations!"
+  link: "/team/eloi-jacomet/"
 - id: eloi-poster-2025
   date: 2025-05-22
   tag: Poster
