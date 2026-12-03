@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { marked } from '../../lib/inline';
+
+export async function getStaticPaths() {
+  const research = await getCollection('research');
+  return research.map((r) => ({ params: { slug: r.id }, props: { entry: r } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const people = (await getCollection('people')).filter((p) => d.people.includes(p.id)).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('research', (r) => r.data.past === d.past)).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((r) => r.id === entry.id);
+const next = all[(idx + 1) % all.length];
+---
+<Base title={d.title} description={d.summary} image={d.image}>
+  <article>
+    <header class="section head">
+      <div class="container narrow">
+        <a class="back" href="/research/">← All research</a>
+        {d.status && <span class="badge">{d.status}</span>}
+        <h1>{d.title}</h1>
+        <p class="q">{d.question}</p>
+        {d.past && <p class="pastnote">Past research, from before the lab.</p>}
+        {d.funding && (
+          <p class="funding">{d.fundingLogo && <img src={`/images/brand/${d.fundingLogo}`} alt="" width="120" height="40" />}<span set:html={marked(d.funding)} /></p>
+        )}
+      </div>
+    </header>
+    {d.image && (
+      <div class="container narrow"><img class="hero-img figure-light" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="750" /></div>
+    )}
+    <div class="container narrow section body">
+      <div class="prose"><Content /></div>
+      {d.keywords.length > 0 && <ul class="tags">{d.keywords.map((k) => <li class="tag">{k}</li>)}</ul>}
+      {people.length > 0 && (
+        <div class="block">
+          <h2>People</h2>
+          <div class="people">{people.map((p) => <PersonCard person={p} small />)}</div>
+        </div>
+      )}
+      {d.collaborators.length > 0 && (
+        <div class="block">
+          <h2>Collaborators</h2>
+          <ul>{d.collaborators.map((c) => <li set:html={marked(c)} />)}</ul>
+        </div>
+      )}
+      <p class="next">Next: <a href={`/research/${next.id}/`}>{next.data.title}</a></p>
+    </div>
+  </article>
+</Base>
+<style>
+  .head { padding-bottom: 24px; }
+  .back { font-weight: 600; text-decoration: none; display: inline-block; margin-bottom: 1.2em; }
+  .q { font-family: var(--font-serif); font-size: 1.4rem; color: var(--accent-ink); font-style: italic; line-height: 1.35; }
+  .hero-img { width: 100%; max-height: 460px; object-fit: contain; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .badge { display: inline-block; margin: 0 0 1em 1em; }
+  .funding { display: flex; align-items: center; gap: 12px; margin-top: 1em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .88rem; line-height: 1.45; }
+  .funding span { overflow-wrap: anywhere; }
+  .funding img { height: 38px; width: auto; background: #fff; padding: 4px 6px; border-radius: 6px; flex: none; }
+  .pastnote { color: var(--muted); font-weight: 600; }
+  .block { margin-top: 48px; }
+  .block h2 { font-size: 1.5rem; }
+  .people { display: flex; flex-wrap: wrap; gap: 24px; }
+  .people > :global(*) { width: 140px; }
+  .next { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-weight: 600; }
+</style>

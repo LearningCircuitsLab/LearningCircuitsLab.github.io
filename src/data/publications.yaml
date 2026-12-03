@@ -1,0 +1,139 @@
+# Publications, newest first. "lab: true" marks work done in the Learning Circuits Lab.
+# Fields: title, authors, journal, year, doi, url, preprint, code, image (in public/images/pubs/), summary, lab, featured
+- id: training-village-2026
+  title: "The Training Village: an open platform for continuous testing of rodents in cognitive tasks"
+  authors: "Serrano-Porcar B*, Marin-Campos R*, Rodríguez J, Barezzi C, …, Martínez Vergara H, de la Rocha J"
+  journal: "eLife (Reviewed Preprint)"
+  year: 2026
+  doi: "10.7554/eLife.111110.1"
+  image: "training-village.webp"
+  summary: "An open-source, affordable and fully automated system in which groups of mice live in enriched arenas and train individually, around the clock, in cognitive tasks."
+  lab: true
+  selected: true
+- id: platynereis-atlas-2025
+  title: "A whole-body cell type atlas mapped into an electron microscopy volume of an annelid worm"
+  authors: "Oel AP*, Cros CCDR*, Pan L*, Buglakova E*, Haury Parra S*, …, Martínez Vergara H, …, Kreshuk A, Arendt D"
+  journal: "bioRxiv"
+  year: 2025
+  doi: "10.1101/2025.10.30.685666"
+  image: "platycell.webp"
+  summary: "A single-cell transcriptome mapped onto every cell of an entire animal, revealing neuronal families conserved with vertebrates."
+  selected: true
+- id: ape-2025
+  title: "Dopaminergic action prediction errors serve as a value-free teaching signal"
+  authors: "Greenstreet F*, Martínez Vergara H*, Johansson Y*, Pati S, Schwarz L, …, Clopath C, Stephenson-Jones M"
+  journal: "Nature"
+  year: 2025
+  doi: "10.1038/s41586-025-09008-9"
+  image: "ape.webp"
+  summary: "Dopamine in the tail of the striatum signals the difference between the expected and the performed action, a value-free teaching signal that makes stimulus–action associations stable."
+  featured: true
+  selected: true
+- id: alzheimer-biomarker-2025
+  title: "Multimodal blood-based biomarker panel reveals altered lysosomal ionic content in Alzheimer's disease"
+  authors: "Deivasigamani S, Thekkan S, Vergara HM, Conolly O, …, Krishnan Y, Modi S"
+  journal: "ACS Chemical Biology"
+  year: 2025
+  doi: "10.1021/acschembio.4c00602"
+- id: mobie-2023
+  title: "MoBIE: a Fiji plugin for sharing and exploration of multi-modal cloud-hosted big image data"
+  authors: "Pape C*, Meechan K*, Moreva E, …, Vergara HM, …, Kreshuk A, Schwab Y, Tischer C"
+  journal: "Nature Methods"
+  year: 2023
+  doi: "10.1038/s41592-023-01776-4"
+- id: platycell-2021
+  title: "Whole-body integration of gene expression and single-cell morphology"
+  authors: "Vergara HM*, Pape C*, Meechan KI*, …, Kreshuk A, Tischer C, Arendt D"
+  journal: "Cell"
+  year: 2021
+  doi: "10.1016/j.cell.2021.07.017"
+  image: "platycell.webp"
+  summary: "An electron microscopy volume of an entire animal integrated with a cellular-resolution gene expression atlas, giving molecular and morphological information for every cell."
+- id: nereid-brain-2021
+  title: "The conserved core of the nereid brain: circular CNS, apical nervous system and lhx6-arx-dlx neurons"
+  authors: "Arendt D, Quintana Urzainqui I, Vergara HM"
+  journal: "Current Opinion in Neurobiology"
+  year: 2021
+  doi: "10.1016/j.conb.2021.11.008"
+- id: ibl-2021
+  title: "Standardized and reproducible measurement of decision-making in mice"
+  authors: "The International Brain Laboratory, Aguillon-Rodriguez V, Angelaki D, …, Vergara H, …, Zador AM"
+  journal: "eLife"
+  year: 2021
+  doi: "10.7554/eLife.63711"
+- id: mir206-2018
+  title: "miR-206 is required for changes in cell adhesion that drive muscle cell morphogenesis in Xenopus laevis"
+  authors: "Vergara HM*, Ramirez J*, Rosing T, Nave C, …, Adams M, Domingo CR"
+  journal: "Developmental Biology"
+  year: 2018
+  doi: "10.1016/j.ydbio.2018.03.021"
+- id: scrnaseq-2018
+  title: "Whole-body single-cell sequencing reveals transcriptional domains in the annelid larval body"
+  authors: "Achim K*, Eling N*, Vergara HM, …, Arendt D"
+  journal: "Molecular Biology and Evolution"
+  year: 2018
+  doi: "10.1093/molbev/msx336"
+- id: pnas-2017
+  title: "Whole-organism cellular gene-expression atlas reveals conserved cell types in the ventral nerve cord of Platynereis dumerilii"
+  authors: "Vergara HM, Bertucci PY, Hantz P, Tosches MA, Achim K, Vopalensky P, Arendt D"
+  journal: "PNAS"
+  year: 2017
+  doi: "10.1073/pnas.1610602114"
+
+# Earlier work by lab members ("member" = their file name in src/content/people/)
+- id: dong-depth-2025
+  title: "Characterization of depth perception information inferred from neuronal activity in primary visual cortex"
+  authors: "Dong N, Tan Y, Wang Y, Chen Y, Xu H"
+  journal: "PLoS One"
+  year: 2025
+  doi: "10.1371/journal.pone.0329788"
+  member: nuo-dong
+- id: crespo-prosocial-2026
+  title: "Dissociating neural circuits of social and prosocial reward in rat helping behavior"
+  authors: "Ruzal K, Trachtenberg E, Kantor B, Flumin H, Roemer A, Crespo A, Kohl J, Ben-Ami Bartal I"
+  journal: "iScience"
+  year: 2026
+  doi: "10.1016/j.isci.2026.114694"
+  member: andres-crespo
+- id: crespo-icam-2026
+  title: "ICAM-1 targeting of nanocarriers in a human blood-brain-barrier-on-a-chip complements in vivo brain delivery observations"
+  authors: "Vigo M, Palma-Florez S, Grimalt-Mirada R, Placci M, Crespo A, Giannotti MI, Lagunas A, Mir M, Samitier J, Muro S"
+  journal: "Journal of Drug Targeting"
+  year: 2026
+  doi: "10.1080/1061186x.2025.2600101"
+  member: andres-crespo
+- id: crespo-bbb-alzheimer-2025
+  title: "Attenuation of blood-brain barrier dysfunction by functionalized gold nanoparticles against amyloid-β peptide in an Alzheimer's disease-on-a-chip model"
+  authors: "Arellano A, Palma-Florez S, Cabrera P, Cortés-Adasme E, Bolaños K, …, Crespo A, …, Samitier J, Lagunas A, Mir M, Hassan N"
+  journal: "Materials Today Bio"
+  year: 2025
+  doi: "10.1016/j.mtbio.2025.102453"
+  member: andres-crespo
+- id: crespo-oral-microbiome-2025
+  title: "Oral microbiome-derived proteins in brain extracellular vesicles circulate and tie to specific dysbiotic and neuropathological profiles in age-related dementias"
+  authors: "Mulet M, Sánchez Milán JA, Lorca C, …, Lagunas A, Mir M, Crespo A, Samitier J, Gallart-Palau X, Serra A"
+  journal: "Molecular & Cellular Proteomics"
+  year: 2025
+  doi: "10.1016/j.mcpro.2025.101464"
+  member: andres-crespo
+- id: crespo-olfactory-regeneration-2022
+  title: "Rapid presynaptic maturation in naturally regenerating axons of the adult mouse olfactory nerve"
+  authors: "Browne LP, Crespo A, Grubb MS"
+  journal: "Cell Reports"
+  year: 2022
+  doi: "10.1016/j.celrep.2022.111750"
+  member: andres-crespo
+- id: crespo-dopaminergic-plasticity-2022
+  title: "Brief sensory deprivation triggers plasticity of dopamine-synthesising enzyme expression in genetically labelled olfactory bulb dopaminergic neurons"
+  authors: "Byrne DJ, Lipovsek M, Crespo A, Grubb MS"
+  journal: "European Journal of Neuroscience"
+  year: 2022
+  doi: "10.1111/ejn.15684"
+  member: andres-crespo
+- id: crespo-olfactory-plasticity-2021
+  title: "Brief sensory deprivation triggers cell type-specific structural and functional plasticity in olfactory bulb neurons"
+  authors: "Galliano E, Hahn C, Browne LP, R Villamayor P, Tufo C, Crespo A, Grubb MS"
+  journal: "Journal of Neuroscience"
+  year: 2021
+  doi: "10.1523/JNEUROSCI.1606-20.2020"
+  member: andres-crespo

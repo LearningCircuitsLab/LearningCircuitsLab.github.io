@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Tools and code we share. Add a card by adding an entry here.
+const tools = [
+  {
+    title: 'Online training reports',
+    text: 'Automatic Quarto reports generated from Training Village data, so every animal’s progress can be checked from anywhere.',
+    links: [
+      { label: 'Reports', href: 'https://learningcircuitslab.github.io/village-report-generator/' },
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/village-report-generator/documentation/' },
+      { label: 'Code', href: 'https://github.com/LearningCircuitsLab/village-report-generator' },
+    ],
+  },
+  {
+    title: 'Behaviour explorer',
+    text: 'An interactive dashboard to browse, plot and compare the behaviour of Training Village mice, day by day.',
+    links: [
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/behavior-data-visualizer/' },
+      { label: 'Code', href: 'https://github.com/LearningCircuitsLab/behavior-data-visualizer' },
+    ],
+  },
+  {
+    title: 'Behaviour analysis',
+    text: 'The Python package and notebooks we use to analyse choice behaviour, psychometrics and learning curves.',
+    links: [
+      { label: 'Documentation', href: 'https://learningcircuitslab.github.io/lecilab-behavior-analysis/' },
+      { label: 'Package', href: 'https://github.com/LearningCircuitsLab/lecilab-behavior-analysis' },
+      { label: 'Notebooks', href: 'https://github.com/LearningCircuitsLab/behavior-analysis-notebooks' },
+    ],
+  },
+];
+---
+<Base title="Resources" description="Open tools from the Learning Circuits Lab: the Training Village for automated home-cage training, online reports, a behaviour explorer and analysis code." image="/images/resources/training-village-illustration.webp">
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Resources</span>
+      <h1>Open tools for behaviour</h1>
+      <p class="lead">We build our hardware and software in the open, so that other labs can use, check and improve it. Everything is on <a href="https://github.com/LearningCircuitsLab">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container village reveal">
+      <figure class="figure-light">
+        <img src="/images/resources/training-village-illustration.webp" alt="Drawing of the Training Village: two home cages joined by a corridor to an operant box, with mice moving freely between them" width="1400" height="919" loading="lazy" />
+      </figure>
+      <div>
+        <span class="eyebrow">Continuous and automated cognitive training</span>
+        <h2>Training Village</h2>
+        <p>An open-source system in which groups of mice live together and train themselves, around the clock, in an operant box connected to their home cage. Each animal is identified by its RFID tag, and training difficulty adapts to its own performance. It cuts experimenter time and lets us study learning over months.</p>
+        <p>Developed with the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> (Jaime de la Rocha group) at IDIBAPS.</p>
+        <p class="links">
+          <a class="btn" href="https://braincircuitsbehaviorlab.github.io/village/">Documentation</a>
+          <a class="btn ghost" href="https://github.com/BrainCircuitsBehaviorLab/village">GitHub</a>
+          <a class="btn ghost" href="https://doi.org/10.64898/2026.01.12.698970">Preprint</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Software and code</h2>
+        <a class="more" href="https://github.com/LearningCircuitsLab">All repositories</a>
+      </div>
+      <div class="grid cols-3">
+        {tools.map((t) => (
+          <div class="card reveal"><div class="body">
+            <h3>{t.title}</h3>
+            <p class="q">{t.text}</p>
+            <p class="tool-links">{t.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+          </div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>
+<style>
+  .village { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .village { grid-template-columns: 1.1fr 1fr; } }
+  figure { margin: 0; border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+  figure img { border-radius: 8px; width: 100%; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .tool-links { display: flex; flex-wrap: wrap; gap: 14px; margin: auto 0 0; padding-top: 10px; font-weight: 600; font-size: .95rem; }
+</style>

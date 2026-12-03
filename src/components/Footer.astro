@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <p class="name">Learning Circuits Lab</p>
+      <p>Part of the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> and the <a href="https://barccsyn.org/">BARCCSYN</a> community<br />
+        Fundació de Recerca Clínic Barcelona – IDIBAPS<br />
+        C/ del Rosselló 149, 08036 Barcelona, Spain</p>
+      <p class="social"><a href="https://github.com/LearningCircuitsLab">GitHub</a><span aria-hidden="true"> · </span><a href="/resources/">Resources</a><span aria-hidden="true"> · </span><a href="mailto:hmartinez@recerca.clinic.cat">Email</a><span aria-hidden="true"> · </span><a href="/contact/">Contact</a></p>
+    </div>
+    <div class="logos">
+      <a href="https://www.clinicbarcelona.org/en/idibaps"><img src="/images/brand/idibaps.webp" alt="IDIBAPS" width="150" height="60" /></a>
+      <div class="funding">
+        <img src="/images/brand/aei.webp" alt="Agencia Estatal de Investigación" width="200" height="60" />
+        <small>Funded by MICIU/AEI (PID2023-150497OA-I00, RYC2022-035145-I).</small>
+      </div>
+    </div>
+  </div>
+  <div class="container legal"><small>© {year} Learning Circuits Lab · Built with <a href="https://astro.build">Astro</a>, hosted on GitHub Pages.</small></div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 48px 0 24px; margin-top: 0; font-size: .95rem; color: var(--muted); }
+  .cols { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 1.3fr 1fr; } }
+  .name { font-family: var(--font-serif); font-size: 1.2rem; color: var(--text); font-weight: 600; margin-bottom: .4em; }
+  .logos { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .logos img { height: 56px; width: auto; background: #fff; padding: 6px 10px; border-radius: 8px; }
+  .funding { display: flex; flex-direction: column; gap: 6px; max-width: 260px; }
+  .legal { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>

@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order || +a.data.start - +b.data.start);
+const current = all.filter((p) => !p.data.alumni);
+const alumni = all.filter((p) => p.data.alumni);
+---
+<Base title="Team" description="Members of the Learning Circuits Lab at IDIBAPS, Barcelona.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Team</span>
+      <h1>The team</h1>
+      <p class="lead">We are biologists, engineers and computational scientists. We are part of the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a> with the groups of Jaime de la Rocha and Albert Compte, sharing equipment, meetings and journal clubs.</p>
+      <div class="grid people">
+        {current.map((p) => <PersonCard person={p} />)}
+      </div>
+      {alumni.length > 0 && (
+        <>
+          <h2 class="alumni-h">Alumni</h2>
+          <ul class="alumni">{alumni.map((p) => <li><a href={`/team/${p.id}/`}>{p.data.name}</a><span>{p.data.role}</span></li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container narrow" style="text-align:center">
+      <h2>Join us</h2>
+      <p class="lead" style="margin:0 auto 1.5em">We are looking for curious people who want to understand how brains learn.</p>
+      <a class="btn" href="/join/">Open positions</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .people { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 32px; margin-top: 40px; }
+  .alumni-h { margin-top: 64px; }
+  .alumni { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px 32px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .alumni li { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .alumni a { font-family: var(--font-serif); font-weight: 600; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .alumni a:hover { color: var(--accent-ink); }
+  .alumni span { color: var(--muted); font-size: .92rem; }
+</style>

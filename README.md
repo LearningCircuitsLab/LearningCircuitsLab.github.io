@@ -1,50 +1,33 @@
-# lecilab.github.io
-Lab website of the Learning Circuits Laboratory at IDIBAPS.
-The website is largely based on the
-[template](https://github.com/mpa139/allanlab) provided by
-[the Allan lab](http://www.allanlab.org/) and includes some code
-adapted from the website of [the Bedford lab](https://bedford.io/).
-It uses some [Bootstrap](http://www.getbootstrap.com),
-[Bootswatch](http://www.bootswatch.com), and [Font Awesome](https://fontawesome.com/).
-This repository was originally forked from [ZnamLab](https://znamlab.org/).
-Website source code is freely available under MIT License.
+# Learning Circuits Lab website
 
-## Modifying the website
-You can make edits to the website either directly on Github or by cloning the
-repo, editing it on your local machine, and then pushing the changes. The latter
-approach is recommended as it lets you preview any changes that you've made
-before updating the public website. To do that you will need to install
-[Jekyll](https://jekyllrb.com/).
+Source of [learningcircuitslab.github.io](https://learningcircuitslab.github.io), built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-Once you have Jekyll setup, simply navigate to the
-repo directory in terminal and type `bundle exec jekyll serve`, which will
-build the site and start a local HTTP server so that you can view it in your
-browser.
+## Run it locally
 
-## Updating your personal info
-You will find your personal page under `team/_posts`. The file name should start
-with your start date in the lab - this is to ensure that lab members appear on
-the team page in order of joining.
+Requires Node.js 22.23 or newer.
 
-The lab member files have the following header (I am using mine as an example):
-
-```
----
-layout: member
-title: Hernando M Vergara
-photo: Hernando.jpg
-info: Principal Investigator
-email: hmvergara@gmail.com
-github: HernandoMV
-twitter: HernyMV
-scholar: "https://scholar.google.de/citations?user=85xaFPUAAAAJ&hl"
-link_to_page: yes
----
+```bash
+npm install
+npm run dev      # live preview at http://localhost:4321
+npm run build    # production build in dist/
 ```
 
-Any of the fields except `title` and `info` can be omitted or left blank, in which
-case the relevant item wont appear on the website. If you omit `link_to_page`
-or leave it blank, the [team page](https://lecilab.github.io/team/) wont link to your
-personal page.
+## Where the content lives
 
-Photos should be square and placed under `images/members` in the repo.
+| What | File(s) | Notes |
+| --- | --- | --- |
+| People | `src/content/people/<name>.md` | Front matter: `name`, `role`, `photo`, `start`, `order`, `alumni`, links. Body = bio. Photos (square) in `public/images/people/`. |
+| Research lines | `src/content/research/<slug>.md` | Front matter: `title`, `question`, `summary`, `image`, `order`, `status` (optional badge), `past: true` (listed under Past research), `funding` + `fundingLogo` (funding banner), `keywords`, `people` (person file names), `collaborators`. Body = full text. Lines without `past` appear on the home page. |
+| Publications | `src/data/publications.yaml` | One entry per paper; `lab: true` marks lab papers, `featured: true` the paper on the home page, `member: <person file name>` earlier work by a lab member (shown only on their Team page), `selected: true` + `image` for the Selected publications cards. Lab members' names are bolded via the list in `src/components/PubItem.astro`. |
+| News | `src/data/news.yaml` | `date`, `title` (inline Markdown links allowed), optional `tag` and `link`. Grouped by year on the News page; the latest four appear on the home page. |
+| Home, Join, Contact, Resources | `src/pages/*.astro` | Page text is written directly in these files. Resources cards are a list at the top of `resources.astro`; the method icons on Home are a list at the top of `index.astro`. |
+| Styles | `src/styles/global.css` | Colours and fonts are CSS variables at the top. Dark mode follows the system unless the visitor uses the toggle in the header (saved in the browser). |
+| Images, video | `public/` | Served as-is. Keep images under ~300 KB (WebP), and use MP4 instead of GIF. |
+
+Old URLs (`/team`, `/res1`, `/vacancies`) redirect to the new pages (see `astro.config.mjs`).
+
+## One-time GitHub setting
+
+In the repository settings, under **Pages → Build and deployment → Source**, choose **GitHub Actions**.
+
+Website source code is available under the MIT License.

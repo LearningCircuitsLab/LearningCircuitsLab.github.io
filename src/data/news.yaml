@@ -1,0 +1,76 @@
+# Lab news. Dates can be YYYY-MM-DD; only month and year are shown, grouped by year.
+# "title" accepts inline Markdown: [text](url), *italic*, **bold**. "link" (optional) makes the whole item clickable on the home page.
+# "tag" (optional): Paper, People, Event, Talk, Poster, Lab.
+- id: rl26
+  date: 2026-11-01
+  tag: Lab
+  title: "New research line with [Marianna Spatola](https://www.clinicbarcelona.org/en/professionals/marianna-spatola)'s group at IDIBAPS: [sleep and learning in autoimmune encephalitis](/research/sleep-learning-autoimmune-encephalitis/)."
+  link: "/research/sleep-learning-autoimmune-encephalitis/"
+- id: training-village
+  date: 2026-09-01
+  tag: Paper
+  title: "The [Training Village](https://doi.org/10.7554/eLife.111110.1), our open platform for automated rodent training developed with [Jaime de la Rocha](https://www.clinicbarcelona.org/en/professionals/jaime-de-la-rocha) and the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/), is out in *eLife*."
+  link: "https://doi.org/10.7554/eLife.111110.1"
+- id: senc-2026
+  date: 2026-06-15
+  tag: People
+  title: "Hernando is named a [Young Ambassador of the Spanish Society of Neuroscience (SENC)](https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/)."
+  link: "https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/"
+- id: fens-poster-2026
+  date: 2026-07-06
+  tag: Poster
+  title: "[Nuo](/team/nuo-dong/) presents “Nigro-collicular pathways for appetitive and threat responses” at the [FENS Forum 2026](https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026) in Barcelona."
+  link: "https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026"
+- id: fens-satellite-2026
+  date: 2026-07-05
+  tag: Event
+  title: "Hernando, Albert Compte and Jaime de la Rocha organise the BARCCSYN satellite meeting of the [FENS Forum 2026](https://www.fens.org/news-activities/fens-and-societies-calendar/meeting-event/fens-forum-2026), [*From neural circuits to choices: multi-scale dynamics in decision making*](https://barccsyn.org/meetings/satellite) at IDIBAPS."
+  link: "https://barccsyn.org/meetings/satellite"
+- id: lidia
+  date: 2026-02-01
+  tag: People
+  title: "[Lidia Moreno Herrero](/team/lidia-moreno/) joins the lab for an undergraduate thesis."
+  link: "/team/lidia-moreno/"
+- id: barccsyn-2026
+  date: 2026-05-28
+  tag: Event
+  title: "Hernando co-organises [BARCCSYN 2026](https://www.crm.cat/barccsyn_2026/), the 14th Barcelona Computational, Cognitive and Systems Neuroscience meeting."
+  link: "https://www.crm.cat/barccsyn_2026/"
+- id: nature-2025
+  date: 2025-06-01
+  tag: Paper
+  title: "[Our paper on dopaminergic action prediction errors](https://doi.org/10.1038/s41586-025-09008-9) is published in *Nature*."
+  link: "https://doi.org/10.1038/s41586-025-09008-9"
+- id: eloi-poster-2025
+  date: 2025-05-22
+  tag: Poster
+  title: "[Eloi](/team/eloi-jacomet/) presents a poster on the undergraduate project at [BARCCSYN 2025](https://www.crm.cat/barccsyn-2025/)."
+  link: "https://www.crm.cat/barccsyn-2025/"
+- id: nuo
+  date: 2025-05-08
+  tag: People
+  title: "[Nuo Dong](/team/nuo-dong/) joins the lab as a PhD student."
+  link: "/team/nuo-dong/"
+- id: neucome-2025
+  date: 2025-04-03
+  tag: Talk
+  title: "Hernando gives an invited lecture, “Dopamine predicts action”, at the NeuCoME seminar series in Barcelona."
+- id: andres
+  date: 2025-03-01
+  tag: People
+  title: "[Andrés Crespo Vieira](/team/andres-crespo/) joins as lab manager."
+  link: "/team/andres-crespo/"
+- id: eloi
+  date: 2025-01-15
+  tag: People
+  title: "[Eloi Jacomet Cecilia](/team/eloi-jacomet/) starts an undergraduate thesis in the lab."
+  link: "/team/eloi-jacomet/"
+- id: barccsyn-2024
+  date: 2024-05-30
+  tag: Talk
+  title: "Selected talk at [BARCCSYN 2024](https://www.crm.cat/barccsyn-2024): “Action prediction error: a value-free dopaminergic teaching signal that drives stable learning”."
+  link: "https://www.crm.cat/barccsyn-2024"
+- id: start
+  date: 2024-04-01
+  tag: Lab
+  title: "The Learning Circuits Lab opens at IDIBAPS, within the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/)."
