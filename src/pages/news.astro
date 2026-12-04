@@ -11,7 +11,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long' });
     <div class="container narrow">
       <span class="eyebrow">News</span>
       <h1>What's new</h1>
-      <p class="lead">Papers, people, talks and the events we organise with the <a href="https://barccsyn.org/">BARCCSYN</a> community.</p>
+      <p class="lead">Papers, people, talks and the events we organise.</p>
       <nav class="years" aria-label="Jump to year">{years.map((y) => <a href={`#y${y}`}>{y}</a>)}</nav>
       {years.map((y) => (
         <section class="year" id={`y${y}`}>
