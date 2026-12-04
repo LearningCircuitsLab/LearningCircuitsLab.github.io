@@ -1,5 +1,5 @@
 ---
-name: Jules Santandreu Hofmann
+name: Jule Santandreu Hofmann
 role: Undergraduate student
 start: 2026-10-01
 order: 3

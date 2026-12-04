@@ -8,6 +8,7 @@ export default defineConfig({
   // Keep links to the old Jekyll site working
   redirects: {
     '/people': '/team/',
+    '/team/jules-santandreu': '/team/jule-santandreu/',
     '/res1': '/research/midbrain-instrumental-learning/',
     '/res2': '/research/',
     '/puc': '/research/',

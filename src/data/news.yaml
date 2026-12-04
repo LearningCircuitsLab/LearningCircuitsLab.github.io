@@ -1,11 +1,11 @@
 # Lab news. Dates can be YYYY-MM-DD; only month and year are shown, grouped by year.
 # "title" accepts inline Markdown: [text](url), *italic*, **bold**. "link" (optional) makes the whole item clickable on the home page.
 # "tag" (optional): Paper, People, Event, Talk, Poster, Lab.
-- id: jules
+- id: jule
   date: 2026-10-01
   tag: People
-  title: "[Jules Santandreu Hofmann](/team/jules-santandreu/) joins the lab for an undergraduate research project."
-  link: "/team/jules-santandreu/"
+  title: "[Jule Santandreu Hofmann](/team/jule-santandreu/) joins the lab for an undergraduate research project."
+  link: "/team/jule-santandreu/"
 - id: lidia-graduates
   date: 2026-09-15
   tag: People
