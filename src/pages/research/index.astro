@@ -5,18 +5,33 @@ import { marked } from '../../lib/inline';
 const all = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const research = all.filter((r) => !r.data.past);
 const past = all.filter((r) => r.data.past);
+const levels = [
+  { n: '01', title: 'At the computational level', text: 'We ask how animals use information to guide their decisions. How much do they rely on environmental cues and predictions about the future? How much do their previous choices, accumulated experience, and internal states influence what they do? Can we infer these hidden internal states from behavior, and can doing so help us better explain it?' },
+  { n: '02', title: 'At the neural level', text: 'We investigate how these computations are implemented in neural circuits. Which brain regions and pathways contribute to learning and behavior? How do they interact? And, crucially, can we establish causal links between neural activity and behavioral decisions?' },
+  { n: '03', title: 'At the clinical level', text: 'We investigate how disruptions to these mechanisms affect brain function and behavior. By connecting animal models with human disease, we aim to understand the circuit-level basis of altered learning, memory, and decision-making.' },
+];
 ---
 <Base title="Research" description="Research lines of the Learning Circuits Lab: midbrain circuitry for instrumental learning, striatal control of innate escape, automated open behaviour, and sleep and learning in autoimmune encephalitis.">
-  <section class="section">
+  <section class="section intro-sec">
     <div class="container">
-      <span class="eyebrow">Research</span>
-      <h1>Circuit mechanisms of learning and behavior</h1>
-      <div class="intro">
-        <p class="lead">We explain behavior. Or at least, we try.</p>
-        <p>We seek to understand how animals make decisions, how these decisions are shaped by experience, and how the brain generates both learned and innate behaviors. We approach these questions from several complementary perspectives.</p>
-        <p><strong>At the computational level</strong>, we ask how animals use information to guide their decisions. How much do they rely on environmental cues and predictions about the future? How much do their previous choices, accumulated experience, and internal states influence what they do? Can we infer these hidden internal states from behavior, and can doing so help us better explain it?</p>
-        <p><strong>At the neural level</strong>, we investigate how these computations are implemented in neural circuits. Which brain regions and pathways contribute to learning and behavior? How do they interact? And, crucially, can we establish causal links between neural activity and behavioral decisions?</p>
-        <p><strong>At the clinical level</strong>, we investigate how disruptions to these mechanisms affect brain function and behavior. By connecting animal models with human disease, we aim to understand the circuit-level basis of altered learning, memory, and decision-making.</p>
+      <div class="intro-head">
+        <div>
+          <span class="eyebrow">Research</span>
+          <h1>Circuit mechanisms of learning and behavior</h1>
+          <p class="tagline">We explain behavior.<br />Or at least, we try.</p>
+        </div>
+        <p class="intro-lead">We seek to understand how animals make decisions, how these decisions are shaped by experience, and how the brain generates both learned and innate behaviors. We approach these questions from several complementary perspectives.</p>
+      </div>
+      <div class="levels">
+        {levels.map((l) => (
+          <div class="level">
+            <span class="lnum">{l.n}</span>
+            <h2>{l.title}</h2>
+            <p>{l.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="intro-close">
         <p>We bring these perspectives together through interdisciplinary research, combining behavioral experiments, computational modeling, neural recordings, circuit manipulation, and large-scale automated approaches to studying behavior. We believe that understanding behavior requires moving between levels of explanation, from the computations animals perform to the neural circuits that implement them.</p>
         <p>And this is not a quest we can pursue alone. We work closely with scientists from different disciplines, combining expertise, methods, and perspectives to tackle questions that would be difficult to address from any single field.</p>
       </div>
@@ -81,8 +96,22 @@ const past = all.filter((r) => r.data.past);
   .funding { display: flex; align-items: center; gap: 12px; margin-top: 1.2em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .85rem; line-height: 1.45; color: var(--text); }
   .funding span { overflow-wrap: anywhere; }
   .funding img { height: 36px; width: auto; background: #fff; padding: 4px 6px; border-radius: 6px; flex: none; }
-  .intro { max-width: 46rem; }
-  .intro p:not(.lead) { font-size: 1.08rem; }
-  .intro strong { color: var(--accent-ink); font-weight: 650; }
+  .intro-sec { padding-top: 64px; }
+  .intro-head { display: grid; gap: 28px 64px; grid-template-columns: 1fr; align-items: end; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .intro-head { grid-template-columns: 1.1fr 1fr; } }
+  .intro-head h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); line-height: 1.1; margin-bottom: .45em; max-width: 14ch; }
+  .tagline { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.3; color: var(--accent-ink); margin: 0; }
+  .intro-lead { font-size: 1.15rem; line-height: 1.7; margin: 0; }
+  .intro-lead, .level p, .intro-close p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+  .levels { display: grid; gap: 24px; grid-template-columns: 1fr; margin: 40px 0; }
+  @media (min-width: 900px) { .levels { grid-template-columns: repeat(3, 1fr); } }
+  .level { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 24px 26px 26px; box-shadow: var(--shadow); }
+  .level:nth-child(3) { border-top-color: var(--warm); }
+  .lnum { font-family: var(--font-serif); font-size: 1rem; color: var(--muted); font-weight: 600; }
+  .level h2 { font-size: 1.3rem; margin: .2em 0 .6em; }
+  .level p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.65; }
+  .intro-close { display: grid; gap: 16px 48px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .intro-close { grid-template-columns: 1fr 1fr; } }
+  .intro-close p { margin: 0; line-height: 1.7; }
   .past { border-top: 1px solid var(--line); }
 </style>
