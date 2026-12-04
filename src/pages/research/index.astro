@@ -10,8 +10,16 @@ const past = all.filter((r) => r.data.past);
   <section class="section">
     <div class="container">
       <span class="eyebrow">Research</span>
-      <h1>Learning never works alone</h1>
-      <p class="lead">The circuits that learn from experience are constantly talking to the ones that run the rest of behaviour, from reflexes and instincts to habits. We follow these conversations from the basal ganglia to the midbrain, and from mouse models to patients.</p>
+      <h1>Circuit mechanisms of learning and behavior</h1>
+      <div class="intro">
+        <p class="lead">We explain behavior. Or at least, we try.</p>
+        <p>We seek to understand how animals make decisions, how these decisions are shaped by experience, and how the brain generates both learned and innate behaviors. We approach these questions from several complementary perspectives.</p>
+        <p><strong>At the computational level</strong>, we ask how animals use information to guide their decisions. How much do they rely on environmental cues and predictions about the future? How much do their previous choices, accumulated experience, and internal states influence what they do? Can we infer these hidden internal states from behavior, and can doing so help us better explain it?</p>
+        <p><strong>At the neural level</strong>, we investigate how these computations are implemented in neural circuits. Which brain regions and pathways contribute to learning and behavior? How do they interact? And, crucially, can we establish causal links between neural activity and behavioral decisions?</p>
+        <p><strong>At the clinical level</strong>, we investigate how disruptions to these mechanisms affect brain function and behavior. By connecting animal models with human disease, we aim to understand the circuit-level basis of altered learning, memory, and decision-making.</p>
+        <p>We bring these perspectives together through interdisciplinary research, combining behavioral experiments, computational modeling, neural recordings, circuit manipulation, and large-scale automated approaches to studying behavior. We believe that understanding behavior requires moving between levels of explanation, from the computations animals perform to the neural circuits that implement them.</p>
+        <p>And this is not a quest we can pursue alone. We work closely with scientists from different disciplines, combining expertise, methods, and perspectives to tackle questions that would be difficult to address from any single field.</p>
+      </div>
     </div>
   </section>
   {research.map((r, i) => (
@@ -73,5 +81,8 @@ const past = all.filter((r) => r.data.past);
   .funding { display: flex; align-items: center; gap: 12px; margin-top: 1.2em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .85rem; line-height: 1.45; color: var(--text); }
   .funding span { overflow-wrap: anywhere; }
   .funding img { height: 36px; width: auto; background: #fff; padding: 4px 6px; border-radius: 6px; flex: none; }
+  .intro { max-width: 46rem; }
+  .intro p:not(.lead) { font-size: 1.08rem; }
+  .intro strong { color: var(--accent-ink); font-weight: 650; }
   .past { border-top: 1px solid var(--line); }
 </style>
