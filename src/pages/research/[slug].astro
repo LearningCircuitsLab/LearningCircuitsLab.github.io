@@ -25,9 +25,6 @@ const next = all[(idx + 1) % all.length];
         <h1>{d.title}</h1>
         <p class="q">{d.question}</p>
         {d.past && <p class="pastnote">Past research, from before the lab.</p>}
-        {d.funding && (
-          <p class="funding">{d.fundingLogo && <img src={`/images/brand/${d.fundingLogo}`} alt="" width="120" height="40" />}<span set:html={marked(d.funding)} /></p>
-        )}
       </div>
     </header>
     {d.image && (
@@ -48,6 +45,9 @@ const next = all[(idx + 1) % all.length];
           <ul>{d.collaborators.map((c) => <li set:html={marked(c)} />)}</ul>
         </div>
       )}
+      {d.funding && (
+        <p class="funding">{d.fundingLogo && <img src={`/images/brand/${d.fundingLogo}`} alt="" width="120" height="40" />}<span set:html={marked(d.funding)} /></p>
+      )}
       <p class="next">Next: <a href={`/research/${next.id}/`}>{next.data.title}</a></p>
     </div>
   </article>
@@ -58,9 +58,11 @@ const next = all[(idx + 1) % all.length];
   .q { font-family: var(--font-serif); font-size: 1.4rem; color: var(--accent-ink); font-style: italic; line-height: 1.35; }
   .hero-img { width: 100%; max-height: 460px; object-fit: contain; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
   .badge { display: inline-block; margin: 0 0 1em 1em; }
-  .funding { display: flex; align-items: center; gap: 12px; margin-top: 1em; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .88rem; line-height: 1.45; }
+  .funding { display: flex; align-items: center; gap: 12px; margin-top: 48px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); font-size: .88rem; line-height: 1.45; }
   .funding span { overflow-wrap: anywhere; }
   .funding img { height: 38px; width: auto; background: #fff; padding: 4px 6px; border-radius: 6px; flex: none; }
+  .prose :global(p), .prose :global(li) { text-align: justify; hyphens: auto; text-wrap: pretty; }
+  .prose :global(img) { margin-inline: auto; }
   .pastnote { color: var(--muted); font-weight: 600; }
   .block { margin-top: 48px; }
   .block h2 { font-size: 1.5rem; }
