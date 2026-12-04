@@ -25,7 +25,7 @@ const levels = [
       <div class="levels">
         {levels.map((l) => (
           <div class="level">
-            <span class="lnum">{l.n}</span>
+            
             <h2>{l.title}</h2>
             <p>{l.text}</p>
           </div>
@@ -107,7 +107,6 @@ const levels = [
   @media (min-width: 900px) { .levels { grid-template-columns: repeat(3, 1fr); } }
   .level { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 24px 26px 26px; box-shadow: var(--shadow); }
   .level:nth-child(3) { border-top-color: var(--warm); }
-  .lnum { font-family: var(--font-serif); font-size: 1rem; color: var(--muted); font-weight: 600; }
   .level h2 { font-size: 1.3rem; margin: .2em 0 .6em; }
   .level p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.65; }
   .intro-close { display: grid; gap: 16px 48px; grid-template-columns: 1fr; }

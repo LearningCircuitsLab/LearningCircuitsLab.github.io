@@ -30,7 +30,7 @@ const next = all[(idx + 1) % all.length];
     {d.image && (
       <div class="container narrow"><img class="hero-img figure-light" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="750" /></div>
     )}
-    <div class="container narrow section body">
+    <div class="section body"><div class="container narrow">
       <div class="prose"><Content /></div>
       {d.keywords.length > 0 && <ul class="tags">{d.keywords.map((k) => <li class="tag">{k}</li>)}</ul>}
       {people.length > 0 && (
@@ -49,7 +49,7 @@ const next = all[(idx + 1) % all.length];
         <p class="funding">{d.fundingLogo && <img src={`/images/brand/${d.fundingLogo}`} alt="" width="120" height="40" />}<span set:html={marked(d.funding)} /></p>
       )}
       <p class="next">Next: <a href={`/research/${next.id}/`}>{next.data.title}</a></p>
-    </div>
+    </div></div>
   </article>
 </Base>
 <style>
